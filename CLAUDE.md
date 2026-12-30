@@ -1,0 +1,54 @@
+# Hava Sheli: notes for whoever continues the code
+
+Children's farm game in Hebrew (RTL), ages 5-9, for desktop and tablet first, phone second. One readable file, `index.html`: CSS, HTML and one plain script. three.js r128 is the only library. Models, thumbnails, music and sounds are all made in code.
+
+## Ground rules from the owner
+- No friends, invitations, chat, ads or real money. Nothing withers and the player cannot lose.
+- Prices, unlock levels and growing speed are changed in the parents' corner (`S.cfg`, `S.speed`).
+- Saved farms must keep loading. New fields need a default. Keep `v:1`, the localStorage keys and the item ids.
+
+- Talk to the owner in Hebrew. Texts in the game are short, in plural and without gendered address where possible.
+
+## Decisions so far
+- Harvest and gifts go to the barn, not straight to coins. Sold there, delivered at the stall, or cooked.
+- A meal halves the time left until an animal's gift, and a drink halves it again. The favourite food gives 2 gifts. An animal that was not fed is never punished.
+- A trough holds 10 meals. The farmer fills only half, and only when it is empty, so that children have a reason to feed the animals.
+- Fences have a direction (`r`), join at right angles, and closed pens truly hold the animals.
+- Learning mode is one click on and one click off. Two levels: 5-6 and 7-9 (`S.lv`).
+- Night and rain can always be sent away with one button.
+- A right click without dragging lets go of the current choice. With dragging it moves the map.
+- A sandbox farm (`S.sb`) has endless coins, everything unlocked, and shortcuts for tests.
+
+## Still open
+- Watch a child play for 15 minutes without explanations, and fix what is unclear.
+- Try it on a real tablet, and listen to the sounds and to the Hebrew reading voice.
+- Facts checked against sources: camel, apple, strawberry, donkey, dog, sheep, vitamin A. The other cards are not checked yet.
+- Outside Claude there is no cloud saving. Firebase in the owner's own account was suggested as an option.
+
+## To run it as a Claude artifact
+- Load three.js from `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js` in place of `lib/three.min.js`.
+- Declare the capabilities `db`, `user`, `downloads` and `tts`, each as `{}`. Without them the game still runs and saves in the browser only.
+- Cloud documents, private to each player: `data/users/<id>/index`, `farm`, `farm-<farmId>`, `backup`, `backup-<farmId>`.
+
+## Map of the script, in order
+| Part | Names |
+| --- | --- |
+| Catalog, goods, recipes | `CAT`, `GN`, `RC`, `V(id, field)` reads a price with the parents' changes |
+| State | `S`, `fresh()`, `index()`, `dims()`, `foot()` |
+| Saving, several farms, backup check | `save`, `push`, `watch`, `openFarm`, `newFarm`, `clean` (add every new saved field here) |
+| Models | `model(parts)`, `G`, `HM` (houses), `lowG` (far-away versions) |
+| Animals and people | `SP` (shape of each species), `sculpt`, `makeAnimal` |
+| Learning cards | `INFO` |
+| Seasons, day, night, rain | `skyS`, `season`, `isNight`, `isRain`, `moveSky` |
+| Drawing many things | `Pool`, `live`, `wild`, `drawItems` |
+| Rules | `apply`, `harvest`, `collect`, `drive`, `work`, `GOALS`, `quest`, `tally` |
+| Farmer | `F`, `farmerTo`, `chore`, `finish`, `moveFarmer` |
+| Babies, names, riding | `born`, `grow1`, `rideOn`, `rideStep`, `selBar` |
+| Animals moving | `pass`, `clear`, `route`, `moveAnimals` |
+| Camera and touch | `setCam`, `pick`, `tap`, the pointer handlers |
+| Fences | `strip`, `layFence`, `joins` |
+| Windows | `dlg`, `shop`, `market`, `mathGame`, `wordPlay`, `learn`, `myFarms`, `sandbox`, `parents` |
+
+`window.farm` exposes helpers for tests. `farm.sim(n)` runs n steps of 0.05 seconds without drawing.
+
+To add an animal: a line in `CAT` (k `animal`), a shape in `SP`, a gift model in `G` and its name in `GN`, a sound in `sfx`, a name in `BABY`, a card in `INFO`, and the foods it eats in `CAT` (k `food`).
