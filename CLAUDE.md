@@ -68,3 +68,10 @@ To add an animal: a line in `CAT` (k `animal`), a shape in `SP`, a gift model in
 - Visitors walk on `path` squares: `S.vis` is how many people at once (0-8, 2 when missing), see `moveVis`, `visPet`, `visDlg`.
 - Undo: every change goes through `did()` / `placed()`; `undo()` takes back the last one. Removals are kept in `S.un`. `snap()` keeps up to 5 older copies per farm in localStorage (`...-old-<id>`), shown by `oldDlg()`.
 - Food stands: CAT `k: 'snack'`, `FOOD`, `toStand()`, `buy()`; `sell` is the income per person.
+
+## Added in version 16
+- Fishing: `FISH` (kinds and facts), `FS` (what is happening now), `startFish`, `fishStep`, `pull`, `caught`. Album in `S.fs = {id: [count, longest]}`. The good `fish` is a CAT item with `k: 'catch'`, not sold in the shop.
+- Wishes: `S.wi = {id, n, who}`, `newWish`, `moveWish`, `wishDlg`.
+- Daily present: `S.gd` day of the last one, `S.gn` how many so far, `present1`, `giftDlg`.
+- The player's farmer: `S.ch`, `S.fn` name, `design()`, `makeMe()`, `headParts()`, colours in `PAL`.
+- Guests: `S.vis` walkers, `S.km` most children, both in `visDlg()`.
