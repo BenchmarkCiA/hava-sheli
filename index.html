@@ -90,13 +90,12 @@ td>input{width:100%;max-width:92px}
  <button class="ib" id="mute" aria-label="מוזיקה וצלילים"></button>
  <button class="ib" id="par" aria-label="פינת הורים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
 </header>
-<button id="goal"></button><button id="sbx" class="big" hidden>קיצורים</button><button id="sunny" class="big y" hidden>להחזיר יום יפה</button><button id="fact" hidden></button>
+<button id="goal"></button><button id="sbx" class="big" hidden>ארגז חול</button><button id="sunny" class="big y" hidden>להחזיר יום יפה</button><button id="fact" hidden></button>
 <div id="tray" hidden></div><div id="hint" hidden></div>
 <nav id="dock"></nav>
 <div id="ov" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
 <div id="load">החווה מתעוררת…</div>
 <script src="lib/three.min.js"></script>
-<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script><!-- without the lib folder, the library comes from the internet -->
 <script>
 {
 const $=i=>document.getElementById(i), T3=window.THREE;
@@ -1114,26 +1113,15 @@ $('par').onclick=()=>gate(parents);
 /* my farms: save, start a new one, switch, back up to a file */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('farms').onclick=()=>myFarms();
-/* what to begin with: a ready farm or bare land, for a normal farm or a sandbox */
-function pickFarm(sb){const k=farms().filter(f=>f.sb).length,go=async e=>{$('box').querySelectorAll('button').forEach(b=>b.disabled=true);await newFarm(sb?'ארגז חול'+(k?' '+(k+1):''):'',e,null,sb);close();sfx('level');toast(e?'tulips':'barn',sb?'ארגז החול מוכן! המטבעות לא נגמרים':'החווה החדשה מוכנה!')};
- dlg(`<div class="row"><h2 style="margin:0">${sb?'ארגז חול חדש':'חווה חדשה'}</h2><button class="x" data-x aria-label="סגירה">×</button></div><p style="margin:8px 0 14px">${sb?'חווה לניסיונות: מטבעות בלי סוף, וכל הפריטים בחנות פתוחים.':'משחק רגיל: מתחילים עם מעט מטבעות ומתקדמים בשלבים.'} איך להתחיל?</p>
- <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><button class="card" id="pk0" style="font-size:20px;padding:14px"><img src="${TH.barn}" alt="">חווה מוכנה<br><span style="font-size:16px;font-weight:500">עם שדה, חיות, בתים ומתחם מגודר</span></button><button class="card" id="pk1" style="font-size:20px;padding:14px"><img src="${TH.tulips}" alt="">שטח ריק<br><span style="font-size:16px;font-weight:500">תרנגולת, דוכן ומטבח. את השאר בונים לבד</span></button></div>
- <p class="note" style="margin:14px 0 0">החווה הנוכחית נשמרת, ואפשר לחזור אליה מ"החוות שלי".</p>`);$('pk0').onclick=()=>go(0);$('pk1').onclick=()=>go(1)}
-/* shortcuts, only in a sandbox farm. Each does its work, closes, and says what happened */
-function sandbox(){const t=n=>Date.now()-n*1000/S.speed-1000,A=[
- ['corn','להבשיל את השדה','כל מה ששתלנו מוכן לקטיף',()=>{let n=0;S.items.forEach(i=>{if(i.t==='plot'&&i.c&&!ready(i)){i.at=t(V(i.c,'time'));n++}if(i.t==='apple'&&!ready(i)){i.at=t(V('apple','time'));n++}});return n?`${n} צמחים הבשילו. אפשר לקטוף!`:'אין מה להבשיל. קודם שותלים משהו'}],
- ['egg','מתנות מכל החיות','לכל חיה בוגרת יש מתנה לאסוף',()=>{const L=S.animals.filter(a=>!kid(a));L.forEach(a=>a.at=t(V(a.t,'time')));return L.length===1?'חיה אחת מחכה עם מתנה':L.length?`${L.length} חיות מחכות עם מתנה`:'אין עדיין חיות בוגרות'}],
- ['pie','לסיים את הבישול','מה שבמטבח מוכן מיד',()=>{const L=S.cook||[];L.forEach(c=>c.at=t(rt(c.r)));return L.length?`${L.length} מאכלים מוכנים במטבח`:'המטבח ריק. קודם מכינים משהו'}],
- ['basket','למלא את המחסן','מוסיף 20 מכל מוצר, לדוכן ולמטבח',()=>{Object.keys(GN).forEach(g=>give(g,20));return'נוספו 20 מכל מוצר למחסן'}],
- ['trough','לרוקן אוכל ומים','לראות מה קורה כשהחיות רעבות',()=>{const L=S.items.filter(i=>/^(trough|drink)$/.test(i.t));L.forEach(i=>i.n=0);return L.length?'האוכל והמים נגמרו. מי ימלא?':'אין עדיין אבוס או שוקת'}],
- ['chicken','להגדיל את הגורים','כל גור הופך מיד לבוגר',()=>{const L=herd.filter(h=>kid(h.a)).map(h=>h.a);L.forEach(a=>{const h=herd.find(h=>h.a===a);if(h)grow1(h,1)});return L.length===1?'גור אחד גדל':L.length?`${L.length} גורים גדלו`:'אין עכשיו גורים'}]];
- dlg(`<div class="row"><h2 style="margin:0">קיצורים לארגז החול</h2><button class="x" data-x aria-label="סגירה">×</button></div><p style="margin:8px 0 14px">במקום לחכות, לוחצים וזה קורה מיד. עובד רק בחווה הזו.</p><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${A.map((a,k)=>`<button class="card" data-sb="${k}" style="font-size:18px"><img src="${TH[a[0]]}" alt="" style="max-width:72px">${a[1]}<br><span style="font-size:15px;font-weight:500">${a[2]}</span></button>`).join('')}</div><div class="row" style="margin-top:16px"><button class="big g" id="sbn">לפתוח ארגז חול חדש</button></div>`);
- $('sbn').onclick=()=>pickFarm(1);$('box').querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{const a=A[b.dataset.sb],m=a[3]();close();sfx('pop');done();toast(a[0],m)})}
+/* quick tests, only in a sandbox farm */
+function sandbox(){const t=n=>Date.now()-n*1000/S.speed-1000,A={ripe:['להבשיל את כל השדה',()=>S.items.forEach(i=>{if(i.t==='plot'&&i.c)i.at=t(V(i.c,'time'));if(i.t==='apple')i.at=t(V('apple','time'))})],gift:['כל המתנות מוכנות',()=>S.animals.forEach(a=>{if(!kid(a))a.at=t(V(a.t,'time'))})],cook:['המטבח מוכן',()=>(S.cook||[]).forEach(c=>c.at=t(rt(c.r)))],fill:['למלא את המחסן',()=>Object.keys(GN).forEach(g=>give(g,20))],empty:['לרוקן אוכל ומים',()=>S.items.forEach(i=>{if(/^(trough|drink)$/.test(i.t))i.n=0})],grow:['להגדיל את כל הגורים',()=>herd.filter(h=>kid(h.a)).map(h=>h.a).forEach(a=>{const h=herd.find(h=>h.a===a);if(h)grow1(h,1)})]};
+ dlg(`<div class="row" style="margin-bottom:8px"><h2 style="margin:0">ארגז חול</h2><button class="x" data-x aria-label="סגירה">×</button></div><p>המטבעות לא נגמרים, והכול פתוח. החוות האחרות לא מושפעות.</p><div class="row">${Object.keys(A).map(k=>`<button class="big y" data-sb="${k}">${A[k][0]}</button>`).join('')}</div><p id="sbm" role="status" style="font-weight:600;min-height:26px;margin:12px 0 0"></p>`);
+ $('box').querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{A[b.dataset.sb][1]();sfx('pop');done();const m=$('sbm');if(m)m.textContent='בוצע: '+A[b.dataset.sb][0]})}
 $('sbx').onclick=()=>{audio();sandbox()};
 function myFarms(say=''){const L=farms();
  dlg(`<div class="row" style="margin-bottom:8px"><h2 style="margin:0">החוות שלי</h2><button class="x" data-x aria-label="סגירה">×</button></div><p class="note" id="cm"></p>
  ${L.map(f=>`<div class="farm ${f.id===IDX.cur?'on':''}" data-f="${esc(f.id)}"><input value="${esc(f.n)}" maxlength="24" aria-label="שם החווה"><span>${f.sb?'ארגז חול':`שלב ${+f.l||1} · ${(+f.c||0).toLocaleString('he-IL')} מטבעות`}</span>${f.id===IDX.cur?'<b>משחקים בה עכשיו</b>':'<button class="big" data-go>לשחק</button><button class="big g" data-rm>למחוק</button>'}</div>`).join('')}
- <div class="row" style="margin:14px 0"><button class="big" id="now">לשמור הכול עכשיו</button><button class="big y" id="nw">חווה חדשה</button><button class="big y" id="n2">ארגז חול</button></div>
+ <div class="row" style="margin:14px 0"><button class="big" id="now">לשמור הכול עכשיו</button><button class="big y" id="n1">חווה חדשה מוכנה</button><button class="big y" id="n0">חווה חדשה ריקה</button><button class="big y" id="n2">ארגז חול: מטבעות בלי סוף</button></div>
  <div class="row"><button class="big g" id="exp">להוריד קובץ גיבוי</button><label class="big g" style="display:inline-flex;align-items:center;cursor:pointer">לטעון קובץ גיבוי<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div>
  <p class="note" style="margin-top:12px">חווה חדשה לא מוחקת את הישנה. קובץ הגיבוי מכיל את כל החוות, ואפשר לטעון אותו גם בחשבון אחר.</p><p id="fm" role="status" style="margin:0;font-weight:600">${esc(say)}</p>`);
  msg(cloudMsg);const tell=t=>{const e=$('fm');if(e)e.textContent=t};
@@ -1142,7 +1130,7 @@ function myFarms(say=''){const L=farms();
   if(go)go.onclick=async()=>{go.disabled=true;if(await openFarm(f.id))close();else{go.disabled=false;tell('החווה הזו שמורה בענן, ואין כרגע חיבור אליו. כדאי לנסות שוב בעוד רגע.')}};
   if(rm)rm.onclick=()=>gate(()=>{dlg(`<h2>למחוק את "${esc(f.n)}"?</h2><p>אי אפשר להחזיר חווה שנמחקה.</p><div class="row c"><button class="big r" id="sure">כן, למחוק</button><button class="big g" id="nah">לא, להשאיר</button></div>`,1);$('nah').onclick=()=>myFarms();$('sure').onclick=async()=>{f.del=1;f.u=Date.now();saveIdx();try{localStorage.removeItem(fk(f.id))}catch(e){}if(cloud)try{await cloud(cd(f.id)).delete()}catch(e){}myFarms('החווה נמחקה.')}})});
  $('now').onclick=async()=>{save();tell('שומרים…');const ok=await push();tell(ok?'הכול נשמר, גם בענן.':'נשמר בדפדפן הזה. לשמירה מחוץ לדפדפן אפשר להוריד קובץ גיבוי.');sfx('coin')};
- $('nw').onclick=()=>pickFarm(0);$('n2').onclick=()=>pickFarm(1);
+ $('n1').onclick=async()=>{await newFarm('',0);close();sfx('level')};$('n0').onclick=async()=>{await newFarm('',1);close();sfx('level')};$('n2').onclick=async()=>{const k=farms().filter(f=>f.sb).length;await newFarm('ארגז חול'+(k?' '+(k+1):''),0,null,1);close();sfx('level');sandbox()};
  $('exp').onclick=async()=>{save();const o=[];let miss=0;for(const f of farms()){let s=f.id===IDX.cur?S:local(f.id);if(cloud&&f.id!==IDX.cur)try{const q=await cloud(cd(f.id)).get();if(q.exists){const R=JSON.parse(q.data().s);if(!s||R.savedAt>s.savedAt)s=R}}catch(e){}s?o.push({n:f.n,s}):miss++}
   const data=JSON.stringify({app:'hava-sheli',v:1,farms:o}),filename='hava-sheli-backup.json';
   try{if(window.claude?.use){const d=await claude.use('downloads');if(!d)return tell('כאן אי אפשר להוריד קבצים.');await d.save({filename,data})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}tell(miss?'הקובץ מוכן, אבל '+miss+' חוות לא נכללו כי אין חיבור לענן.':'הקובץ מוכן. יש בו את כל החוות.')}catch(e){tell('ההורדה בוטלה או לא הצליחה.')}};
