@@ -55,3 +55,16 @@ Children's farm game in Hebrew (RTL), ages 5-9, for desktop and tablet first, ph
 `window.farm` exposes helpers for tests. `farm.sim(n)` runs n steps of 0.05 seconds without drawing.
 
 To add an animal: a line in `CAT` (k `animal`), a shape in `SP`, a gift model in `G` and its name in `GN`, a sound in `sfx`, a name in `BABY`, a card in `INFO`, and the foods it eats in `CAT` (k `food`).
+
+## Added in version 15
+- `VERSION` is shown at the bottom of the farms window. Raise it with every update.
+- Births: `S.br = {m: off|slow|mid|fast, max}`, `S.bt` last birth. `myHerd()` is the window for births and selling; `sellP(a)` is the price.
+- Tractor: `T.on` is null, `drive` (player steers) or `home` (goes back to the garage, or to `S.tp`). See `home()`, `goHome()`, `cruise()`.
+- Gates: `gateTo()` moves a gate along its fence; `prot` picks the side of the gate in a new pen (`SIDE`).
+- Shades (`over: 1` in CAT) are not in `grid` but in `roofs`; animals rest under them (`h.rest`).
+- Playground: CAT `k: 'play'`, moving parts in `PARTS`, children in `kids` / `moveKids`, poses in `kidPose`. At most 8 children, none at night or in rain.
+- Farm by the sea: `S.map = 'sea'`. Parcels with z -1 are sand, nothing can be bought behind them. `moveSea`, `drawSea`.
+- Every new saved field must also be added to `clean()`.
+- Visitors walk on `path` squares: `S.vis` is how many people at once (0-8, 2 when missing), see `moveVis`, `visPet`, `visDlg`.
+- Undo: every change goes through `did()` / `placed()`; `undo()` takes back the last one. Removals are kept in `S.un`. `snap()` keeps up to 5 older copies per farm in localStorage (`...-old-<id>`), shown by `oldDlg()`.
+- Food stands: CAT `k: 'snack'`, `FOOD`, `toStand()`, `buy()`; `sell` is the income per person.
