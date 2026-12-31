@@ -13,6 +13,9 @@ Children's farm game in Hebrew (RTL), ages 5-9, for desktop and tablet first, ph
 - Harvest and gifts go to the barn, not straight to coins. Sold there, delivered at the stall, or cooked.
 - A meal halves the time left until an animal's gift, and a drink halves it again. The favourite food gives 2 gifts. An animal that was not fed is never punished.
 - A trough holds 10 meals. The farmer fills only half, and only when it is empty, so that children have a reason to feed the animals.
+- The tractor works only on existing plots when the marked area has any. It makes new plots only when the area is all grass.
+- The tractor also picks ripe fruit trees in the marked area. A tap on the working tractor stops it (`stopTractor`).
+- Trees are `k:'tree'` in `CAT`. With `g` they give that fruit (`isF`), without it they are decoration.
 - Fences have a direction (`r`), join at right angles, and closed pens truly hold the animals.
 - Learning mode is one click on and one click off. Two levels: 5-6 and 7-9 (`S.lv`).
 - Night and rain can always be sent away with one button.
