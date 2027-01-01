@@ -82,3 +82,9 @@ To add an animal: a line in `CAT` (k `animal`), a shape in `SP`, a gift model in
 - Petting corner: `petsign` marks the pen around it (`zone()`), `petpen` stamps a ready pen (`stampPen`) and is never saved as an item. Children: state `petz`, function `petz()`.
 - Helpers: `HELP`, `ROLE`, `S.hp = {id: role}`, `S.fr` 0 = farmer works too, `S.hh` 1 = they may pick and collect. `moveCrew` runs `moveFarmer` with the global `F` pointing at each helper; `ME` is always the farmer.
 - Boat: `F.boat`, `sailing`, `sail`, `boatStep`, `boatFish`, `ashore`. Kinds with `at: 'deep'` come only from the boat.
+
+## Added in version 18
+- Helicopter: CAT `helipad`. `AIR = {i}` while the farmer runs to the pad (`boardStep`), `F.fly` while he flies (`heliStep`), `flying` widens the camera limits. `landAt(i)` lands on a pad, or beside any square without one. `padI` is the pad where the helicopter stands; it is not saved.
+- Crop duster: `dusterDlg`, `duster(w, crop)` with w `seed` or `water`, `PL` is the plane at work, `moveDuster`. The price is 30 (sowing, plus the seeds) or 20 (watering). Seeds are paid bed by bed in `plant()`.
+- Through the farmer's eyes: `FP = {yaw, pit, ...}`, `enterFP`, `exitFP`, `fpStep` (walking), `fpCam`, `fpTap`, `fpPick`. `setCam()` hands over to `fpCam()`. `KD(kx, ky)` turns arrow keys into a direction for both views; every vehicle uses it. Building, planting tools and buying land work only from above.
+- Camera: `photo()` hides the screen buttons (`body.photo`), `shoot()` takes the picture. Saved through the `downloads` capability in Claude and through a link elsewhere.
