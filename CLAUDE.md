@@ -75,3 +75,10 @@ To add an animal: a line in `CAT` (k `animal`), a shape in `SP`, a gift model in
 - Daily present: `S.gd` day of the last one, `S.gn` how many so far, `present1`, `giftDlg`.
 - The player's farmer: `S.ch`, `S.fn` name, `design()`, `makeMe()`, `headParts()`, colours in `PAL`.
 - Guests: `S.vis` walkers, `S.km` most children, both in `visDlg()`.
+
+## Added in version 17
+- `S.nb` 1 hides every bubble (animals, stalls, troughs, wishes); button `#bubs`.
+- Sizes: `SZ` scales each kind (`SP[t].s`); small animals rabbit, guinea, hamster, tortoise, and goat.
+- Petting corner: `petsign` marks the pen around it (`zone()`), `petpen` stamps a ready pen (`stampPen`) and is never saved as an item. Children: state `petz`, function `petz()`.
+- Helpers: `HELP`, `ROLE`, `S.hp = {id: role}`, `S.fr` 0 = farmer works too, `S.hh` 1 = they may pick and collect. `moveCrew` runs `moveFarmer` with the global `F` pointing at each helper; `ME` is always the farmer.
+- Boat: `F.boat`, `sailing`, `sail`, `boatStep`, `boatFish`, `ashore`. Kinds with `at: 'deep'` come only from the boat.

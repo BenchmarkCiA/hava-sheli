@@ -87,6 +87,7 @@ td>input{width:100%;max-width:92px}
  <button class="ib" id="learn" aria-label="מצב לימודי" title="מצב לימודי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 4.800 7 4.300 3.500 4.500v13c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2v-13C17 4.300 14 4.800 12 6.500zM12 6.500v13"/></svg></button>
  <button class="ib" id="farms" aria-label="החוות שלי, שמירה וחווה חדשה" title="החוות שלי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v4.500h7V4M8 20v-6h8v6"/></svg></button>
  <button class="ib" id="sky" aria-label="מזג אוויר ועונות" title="מזג אוויר ועונות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="9" cy="8.500" r="3.500"/><path d="M9 1.800v1M2.300 8.500h1M4.200 3.700l.7.7M13.800 3.700l-.7.7"/><path d="M9.500 20.500h8a3.700 3.700 0 0 0 .4-7.400 5.200 5.200 0 0 0-9.900 1.300 3.100 3.100 0 0 0 1.500 6.100z" fill="#fff"/></svg></button>
+ <button class="ib" id="bubs" aria-label="בועות מעל החיות והדוכנים" title="בועות"></button>
  <button class="ib" id="mute" aria-label="מוזיקה וצלילים"></button>
  <button class="ib" id="par" aria-label="פינת הורים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
 </header>
@@ -114,6 +115,11 @@ const CAT=[
  {id:'horse',k:'animal',n:'סוס',cost:500,sell:50,time:240,lvl:4,xp:5,p:'shoe'},
  {id:'dog',k:'animal',n:'כלב',cost:120,sell:14,time:70,lvl:1,xp:2,p:'bone'},
  {id:'cat',k:'animal',n:'חתול',cost:120,sell:14,time:70,lvl:1,xp:2,p:'yarn'},
+ {id:'hamster',k:'animal',n:'אוגר',cost:60,sell:10,time:55,lvl:1,xp:2,p:'nut'},
+ {id:'guinea',k:'animal',n:'שרקן',cost:70,sell:11,time:60,lvl:1,xp:2,p:'bow'},
+ {id:'rabbit',k:'animal',n:'ארנב',cost:80,sell:12,time:65,lvl:1,xp:2,p:'puff'},
+ {id:'tortoise',k:'animal',n:'צב',cost:130,sell:22,time:130,lvl:2,xp:3,p:'peb'},
+ {id:'goat',k:'animal',n:'עז',cost:220,sell:25,time:110,lvl:2,xp:3,p:'milk'},
  {id:'duck',k:'animal',n:'ברווז',cost:90,sell:11,time:55,lvl:1,xp:2,p:'duckegg'},
  {id:'donkey',k:'animal',n:'חמור',cost:350,sell:32,time:150,lvl:3,xp:4,p:'clover'},
  {id:'peacock',k:'animal',n:'טווס',cost:400,sell:42,time:200,lvl:4,xp:5,p:'feather'},
@@ -172,6 +178,9 @@ const CAT=[
  {id:'pizza',k:'snack',n:'דוכן פיצה',cost:280,sell:14,lvl:1,w:2,h:2,xp:9},
  // the playground: children come to play on these
  {id:'swing',k:'play',n:'נדנדות',cost:120,lvl:1,w:2,h:1,xp:5},
+ // the sign makes the pen around it a petting corner; petpen is a ready one and is never kept as a thing of its own
+ {id:'petpen',k:'play',n:'פינת ליטוף מוכנה',cost:450,lvl:1,w:8,h:6,xp:15},
+ {id:'petsign',k:'play',n:'שלט פינת ליטוף',cost:40,lvl:1,xp:2},
  {id:'slide',k:'play',n:'מגלשה',cost:130,lvl:1,w:3,h:1,xp:5},
  {id:'seesaw',k:'play',n:'נדנדת קרש',cost:100,lvl:1,w:3,h:1,xp:5},
  {id:'sandpit',k:'play',n:'ארגז חול לילדים',cost:80,lvl:1,w:2,h:2,xp:4},
@@ -192,18 +201,18 @@ const CAT=[
  // what fishing brings; it is not in the shop
  {id:'fish',k:'catch',n:'דג',sell:24,lvl:1,xp:2},
  // food for the trough: one filling is 10 meals. fav: gives a double gift, eat: gives half as much again
- {id:'f_hay',k:'food',n:'חציר',cost:20,lvl:1,m:'hay',fav:['cow','sheep','camel'],eat:['horse','donkey']},
+ {id:'f_hay',k:'food',n:'חציר',cost:20,lvl:1,m:'hay',fav:['cow','sheep','camel','goat'],eat:['horse','donkey','rabbit','guinea']},
  {id:'f_corn',k:'food',n:'תירס',cost:35,lvl:1,m:'corncob',fav:['peacock'],eat:['chicken','cow','duck']},
- {id:'f_grain',k:'food',n:'גרעינים',cost:20,lvl:1,m:'sack',fav:['chicken','duck'],eat:['sheep','peacock']},
- {id:'f_carrot',k:'food',n:'גזר',cost:30,lvl:1,m:'carrot1',fav:['horse','donkey'],eat:['sheep','camel']},
- {id:'f_apple',k:'food',n:'תפוחים',cost:40,lvl:1,m:'apple1',fav:[],eat:['horse','cow','monkey','donkey']},
+ {id:'f_grain',k:'food',n:'גרעינים',cost:20,lvl:1,m:'sack',fav:['chicken','duck','hamster'],eat:['sheep','peacock']},
+ {id:'f_carrot',k:'food',n:'גזר',cost:30,lvl:1,m:'carrot1',fav:['horse','donkey','rabbit','guinea'],eat:['sheep','camel','goat','tortoise','hamster']},
+ {id:'f_apple',k:'food',n:'תפוחים',cost:40,lvl:1,m:'apple1',fav:[],eat:['horse','cow','monkey','donkey','goat','tortoise']},
  {id:'f_banana',k:'food',n:'בננות',cost:35,lvl:1,m:'banana',fav:['monkey'],eat:['camel']},
  {id:'f_kibble',k:'food',n:'מזון לכלב ולחתול',cost:30,lvl:1,m:'kibble',fav:['dog','cat'],eat:[]}
 ];
-const VERSION='16'; // shown in the farms window; raise it with every update
+const VERSION='17'; // shown in the farms window; raise it with every update
 const MEALS=10;
 /* goods kept in the barn: crops, animal gifts and dishes. A dish is worth half as much again as what goes into it */
-const GN={carrot:'גזר',berry:'תות',corn:'תירס',pumpkin:'דלעת',apple:'תפוח',orange:'תפוז',lemon:'לימון',cherry:'דובדבן',pomegranate:'רימון',olive:'זית',egg:'ביצה',milk:'חלב',wool:'צמר',shoe:'פרסה',bone:'עצם',yarn:'כדור צמר',duckegg:'ביצת ברווז',clover:'תלתן',feather:'נוצת טווס',banana:'בננה',dates:'תמרים',juice:'מיץ גזר',omelette:'חביתה',jam:'ריבת תות',popcorn:'פופקורן',pie:'עוגת תפוחים',cheese:'גבינה',sweater:'סוודר',soup:'מרק דלעת',fish:'דג',fishcake:'קציצות דגים'};
+const GN={carrot:'גזר',berry:'תות',corn:'תירס',pumpkin:'דלעת',apple:'תפוח',orange:'תפוז',lemon:'לימון',cherry:'דובדבן',pomegranate:'רימון',olive:'זית',egg:'ביצה',milk:'חלב',wool:'צמר',shoe:'פרסה',bone:'עצם',yarn:'כדור צמר',duckegg:'ביצת ברווז',puff:'פונפון רך',bow:'סרט',nut:'אגוז',peb:'אבן חלקה',clover:'תלתן',feather:'נוצת טווס',banana:'בננה',dates:'תמרים',juice:'מיץ גזר',omelette:'חביתה',jam:'ריבת תות',popcorn:'פופקורן',pie:'עוגת תפוחים',cheese:'גבינה',sweater:'סוודר',soup:'מרק דלעת',fish:'דג',fishcake:'קציצות דגים'};
 const isF=t=>!!(C[t]&&C[t].g); // a fruit tree
 const RC={juice:[{carrot:4},20],omelette:[{egg:2},20],popcorn:[{corn:3},30],jam:[{berry:4},40],pie:[{apple:3,egg:2},60],cheese:[{milk:3},60],sweater:[{wool:3},80],soup:[{pumpkin:2,milk:1},90],fishcake:[{fish:2,egg:1},60]};
 const SLOTS=3;
@@ -308,7 +317,7 @@ async function newFarm(n,empty,data,sb,map){
 /* a backup file is checked field by field before it is used */
 function clean(o){
  if(!o||o.v!==1||!Array.isArray(o.items)||!Array.isArray(o.land)||!Array.isArray(o.animals))return null;const N=(v,d=0,a=0,b=1e15)=>Number.isFinite(+v)?Math.max(a,Math.min(b,+v)):d,B=fresh(1),I=(v,a=-4e3,b=4e3)=>Math.round(N(v,0,a,b));
- const s={v:1,savedAt:0,learn:o.learn?1:0,...(o.sb?{sb:1}:{}),...(o.map==='sea'?{map:'sea'}:{}),...(o.vis!=null?{vis:I(o.vis,0,8)}:{}),...(o.km!=null?{km:I(o.km,0,8)}:{}),...(o.ch?{ch:cleanCh(o.ch)}:{}),...(typeof o.fn==='string'?{fn:o.fn.slice(0,14)}:{}),...(o.fs?{fs:Object.fromEntries(Object.keys(FISH).filter(k=>Array.isArray(o.fs[k])).map(k=>[k,[I(o.fs[k][0],1,1e6),I(o.fs[k][1],1,999)]]))}:{}),...(o.gd?{gd:I(o.gd,0,99999999),gn:I(o.gn,0,1e6)}:{}),...(o.wi&&C[o.wi.id]?{wi:{id:o.wi.id,n:I(o.wi.n,1,999),who:String(o.wi.who).slice(0,14)}}:{}),br:{m:BR[o.br?.m]?o.br.m:'slow',max:I(o.br?.max??6,2,50)},...(Array.isArray(o.tp)?{tp:[0,1,2].map(i=>N(o.tp[i],0,-4e3,4e3))}:{}),sky:{m:['auto','day','night','rain'].includes(o.sky?.m)?o.sky.m:'auto',s:[0,1,2,3].includes(o.sky?.s)?o.sky.s:null},fc:o.fc?1:0,fj:Object.fromEntries(['f','h','w','p','g'].filter(k=>o.fj&&o.fj[k]!=null).map(k=>[k,o.fj[k]?1:0])),k:Object.fromEntries(Object.keys(o.k||{}).filter(k=>INFO[k]).map(k=>[k,o.k[k]>1?2:1])),inv:Object.fromEntries(Object.keys(o.inv||{}).filter(g=>GN[g]).map(g=>[g,I(o.inv[g],0,99999)])),st:Object.fromEntries(Object.keys(o.st||{}).filter(g=>STK().includes(g)).map(g=>[g,I(o.st[g],1,999)])),cook:Array.isArray(o.cook)?o.cook.filter(c=>c&&RC[c.r]).slice(0,SLOTS).map(c=>({r:c.r,at:N(c.at)})):[],lv:o.lv>1?2:1,en:o.en?1:0,g5:o.g5?1:0,coins:I(o.coins,0,1e9),xp:I(o.xp,0,1e9),q:I(o.q,0,99),qn:I(o.qn,0,999),seed:C[o.seed]?.k==='crop'?o.seed:'carrot',mute:!!o.mute,only:o.only?1:0,speed:N(o.speed,1,.1,20),cfg:{}};
+ const s={v:1,savedAt:0,learn:o.learn?1:0,...(o.sb?{sb:1}:{}),...(o.map==='sea'?{map:'sea'}:{}),...(o.vis!=null?{vis:I(o.vis,0,8)}:{}),...(o.km!=null?{km:I(o.km,0,8)}:{}),...(o.ch?{ch:cleanCh(o.ch)}:{}),...(typeof o.fn==='string'?{fn:o.fn.slice(0,14)}:{}),...(o.fs?{fs:Object.fromEntries(Object.keys(FISH).filter(k=>Array.isArray(o.fs[k])).map(k=>[k,[I(o.fs[k][0],1,1e6),I(o.fs[k][1],1,999)]]))}:{}),...(o.gd?{gd:I(o.gd,0,99999999),gn:I(o.gn,0,1e6)}:{}),...(o.wi&&C[o.wi.id]?{wi:{id:o.wi.id,n:I(o.wi.n,1,999),who:String(o.wi.who).slice(0,14)}}:{}),...(o.hp&&typeof o.hp==='object'?{hp:Object.fromEntries(Object.keys(HELP).filter(k=>ROLE[o.hp[k]]).slice(0,HMAX).map(k=>[k,o.hp[k]]))}:{}),...(o.fr===0?{fr:0}:{}),...(o.hh?{hh:1}:{}),...(o.nb?{nb:1}:{}),br:{m:BR[o.br?.m]?o.br.m:'slow',max:I(o.br?.max??6,2,50)},...(Array.isArray(o.tp)?{tp:[0,1,2].map(i=>N(o.tp[i],0,-4e3,4e3))}:{}),sky:{m:['auto','day','night','rain'].includes(o.sky?.m)?o.sky.m:'auto',s:[0,1,2,3].includes(o.sky?.s)?o.sky.s:null},fc:o.fc?1:0,fj:Object.fromEntries(['f','h','w','p','g'].filter(k=>o.fj&&o.fj[k]!=null).map(k=>[k,o.fj[k]?1:0])),k:Object.fromEntries(Object.keys(o.k||{}).filter(k=>INFO[k]).map(k=>[k,o.k[k]>1?2:1])),inv:Object.fromEntries(Object.keys(o.inv||{}).filter(g=>GN[g]).map(g=>[g,I(o.inv[g],0,99999)])),st:Object.fromEntries(Object.keys(o.st||{}).filter(g=>STK().includes(g)).map(g=>[g,I(o.st[g],1,999)])),cook:Array.isArray(o.cook)?o.cook.filter(c=>c&&RC[c.r]).slice(0,SLOTS).map(c=>({r:c.r,at:N(c.at)})):[],lv:o.lv>1?2:1,en:o.en?1:0,g5:o.g5?1:0,coins:I(o.coins,0,1e9),xp:I(o.xp,0,1e9),q:I(o.q,0,99),qn:I(o.qn,0,999),seed:C[o.seed]?.k==='crop'?o.seed:'carrot',mute:!!o.mute,only:o.only?1:0,speed:N(o.speed,1,.1,20),cfg:{}};
  s.land=o.land.filter(k=>/^-?\d{1,3},-?\d{1,3}$/.test(k));if(!s.land.length)s.land=B.land;
  s.items=o.items.filter(i=>i&&(i.t==='plot'||(C[i.t]&&!/animal|crop|food|catch/.test(C[i.t].k)))).map(i=>{const q={t:i.t,x:I(i.x),z:I(i.z)};if(C[i.c]?.k==='crop'&&i.t==='plot'){q.c=i.c;q.at=N(i.at);if(i.w)q.w=1}else if(i.t!=='plot'&&i.c!=null)q.c=I(i.c,0,4);if(isF(i.t))q.at=N(i.at);if(i.r!=null)q.r=I(i.r,0,3);if(i.s)q.s=I(i.s,0,2);if(i.o)q.o=1;if(C[i.fd]?.k==='food')q.fd=i.fd;if(/^(trough|drink)$/.test(i.t))q.n=I(i.n,0,MEALS);return q});
  s.animals=o.animals.filter(a=>a&&C[a.t]?.k==='animal').map(a=>({t:a.t,x:N(a.x,8,-4e3,4e3),z:N(a.z,8,-4e3,4e3),at:N(a.at),c:I(a.c,0,1),f:N(a.f,0,0,2),w:a.w?1:0,...(a.b!=null?{b:N(a.b,0,0,1)}:{}),...(typeof a.n==='string'?{n:a.n.slice(0,14)}:{})}));
@@ -420,6 +429,24 @@ function fishModels(){
   bob:model([['sph','#fff',0,0,0,.11],['sph','#e2362c',0,.04,0,.112,.085,.112],['rod','#3b2a1a',0,.17,0,.015,.12,.015]]),
   giftbox:model([['box','#ff6fa5',0,.34,0,.8,.62,.8],['box','#ff8fbf',0,.7,0,.9,.16,.9],['box','#ffd23c',0,.36,0,.16,.66,.82],['box','#ffd23c',0,.36,0,.82,.66,.16],['box','#ffd23c',0,.71,0,.17,.17,.92],['box','#ffd23c',0,.71,0,.92,.17,.17],...[1,-1].map(q=>['ring','#ffc62e',q*.17,.9,0,.14,.1,.12,0,0,q*.5]),['sph','#ffc62e',0,.86,0,.08]])}}
 
+/* the petting corner, the boat that sails, three deep-sea kinds and the goods of the small animals */
+function pet17(){
+ const A='#c98a4b',heart=(x,y,z,s,c='#ff5b7f')=>[['sph',c,x-.055*s,y,z,.075*s,.075*s,.03],['sph',c,x+.055*s,y,z,.075*s,.075*s,.03],['cone',c,x,y-.085*s,z,.115*s,.16*s,.03,3.1416]],L=[['box','#9bd45f',4,.0,3,7.4,.06,5.4]];
+ for(let i=0;i<=7;i++)for(const z of[0,5])L.push(['box','#c98a4b',i+.5,.3,z+.5,.16,.7,.16]);for(let i=1;i<5;i++)for(const x of[0,7])L.push(['box','#c98a4b',x+.5,.3,i+.5,.16,.7,.16]);
+ for(const y of[.25,.45]){for(const z of[.5,5.5])L.push(['box','#c98a4b',4,y,z,7,.12,.09]);for(const x of[.5,7.5])L.push(['box','#c98a4b',x,y,3,.09,.12,5])}
+ const bun=(x,z,c)=>[['sph',c,x,.16,z,.17,.14,.13],['sph',c,x+.15,.29,z,.1],['sph',c,x+.1,.45,z+.04,.03,.12,.02],['sph',c,x+.1,.45,z-.04,.03,.12,.02],['dot','#fff',x-.17,.18,z,.05]];
+ const sign=(x,z)=>[['cyl',A,x-.28,.45,z,.045,.9,.045],['cyl',A,x+.28,.45,z,.045,.9,.045],['box','#ffe7ef',x,.92,z,.86,.5,.07],['box','#ff8fbf',x,1.2,z,.96,.08,.12],['box','#ff8fbf',x,.65,z,.96,.07,.1],...heart(x-.2,.95,z+.05,1),['sph','#8a5a33',x+.2,.87,z+.05,.085,.07,.025],...[[-.09,.96],[-.03,1.02],[.04,1.02],[.1,.96]].map(([a,b])=>['sph','#8a5a33',x+.2+a,b,z+.05,.03,.035,.02])];
+ const fish=(a,b,f,X,Ln,H)=>model([['sph',a,0,.4,0,Ln,H,.13],['sph',b,.02,.4-H*.32,0,Ln*.82,H*.62,.125],['cone',f,-Ln-.1,.4,0,.22,.24,.035,0,0,-1.571],['cone',f,.02,.4+H*1.1,0,.1,.24,.025,0,0,.4],...[1,-1].flatMap(q=>[['sph',f,.1,.33,q*.13,.11,.045,.02,0,q*.5,.4],['dot','#fff',Ln*.68,.44,q*.08,.045],['dot','#2a1c14',Ln*.73,.44,q*.095,.026]]),...X]);
+ return{petsign:model(sign(0,0)),petpen:model([...L,...sign(2.5,4.5),...bun(4,3,'#b98a5e'),...bun(5.4,2,'#fffdf8'),...bun(3,1.8,'#eeaa58')]),
+  boatw:model([['box','#3f86d6',0,.2,0,2.1,.4,.86],['cone','#3f86d6',1.33,.2,0,.4,.72,.305,0,0,-1.571],['box','#fff',0,.42,0,2.16,.08,.94],['box','#8a5a33',0,.43,0,1.9,.09,.7],['box','#e0a45f',-.35,.5,0,.28,.07,.86],['box','#e0a45f',.5,.5,0,.24,.07,.86],['box','#3b3b40',-1.14,.55,0,.2,.34,.24],['box','#e2362c',-1.14,.74,0,.24,.1,.28],['rod','#3b3b40',-.9,.66,0,.025,.4,.025,0,0,1.571],['ring','#ff5b4a',.1,.25,.45,.16,.16,.2],['cyl','#c98a4b',.78,.62,-.22,.14,.22,.14],['rod','#8a5a33',1.12,.95,0,.022,1.05,.022],['box','#ffd23c',.93,1.33,0,.36,.24,.02],['dot','#fff',-.75,.2,.44,.05]]),
+  fs_turtle:model([['sph','#5d8a4a',0,.38,0,.34,.17,.28],['sph','#e6d9a0',0,.3,0,.33,.1,.27],['sph','#8fb36a',.42,.42,0,.13,.11,.1],...[1,-1].flatMap(q=>[['sph','#8fb36a',.2,.32,q*.36,.1,.03,.24,q*.2,q*.5],['sph','#8fb36a',-.27,.32,q*.25,.1,.03,.12,0,-q*.6],['dot','#fff',.5,.46,q*.07,.03],['dot','#2a1c14',.525,.46,q*.078,.018]]),...[[0,0],[.16,.1],[.16,-.1],[-.16,.1],[-.16,-.1]].map(([x,z])=>['sph','#3f6b36',x,.52-Math.hypot(x,z)*.18,z,.07,.03,.06])]),
+  fs_puffer:model([['sph','#ffd75e',0,.42,0,.3,.28,.28],['sph','#fffbe8',.02,.33,0,.28,.22,.26],['cone','#f0a93a',-.37,.42,0,.13,.18,.03,0,0,-1.571],...Array.from({length:30},(_,i)=>{const a=i*2.4,y=1-i/15,q=Math.sqrt(Math.max(0,1-y*y)),x=Math.cos(a)*q,z=Math.sin(a)*q;return x>.75?null:['dot','#e09a2c',x*.32,.42+y*.3,z*.3,.022]}).filter(Boolean),...[1,-1].flatMap(q=>[['sph','#f0a93a',-.02,.4,q*.31,.08,.06,.02],['dot','#fff',.2,.52,q*.15,.06],['dot','#2a1c14',.25,.52,q*.16,.034]]),['sph','#e2746a',.3,.38,0,.025,.03,.045]]),
+  fs_sword:fish('#4a6f9e','#dfe8ef','#35557f',[['cone','#8fa7bd',.82,.42,0,.03,.62,.03,0,0,-1.571]],.5,.17),
+  puff:model([['sph','#fffdf8',0,.36,0,.32],...Array.from({length:16},(_,i)=>{const a=i*2.4,y=1-i/8+.06,q=Math.sqrt(Math.max(0,1-y*y));return['sph',i%2?'#fff':'#f3e6da',Math.cos(a)*q*.26,.36+y*.26,Math.sin(a)*q*.26,.13]})]),
+  bow:model([['sph','#ff6fa5',-.23,.4,0,.22,.16,.08,0,0,.35],['sph','#ff6fa5',.23,.4,0,.22,.16,.08,0,0,-.35],['sph','#ffd23c',0,.4,.03,.09],['box','#ff6fa5',-.1,.16,0,.1,.32,.03,0,0,-.35],['box','#ff6fa5',.1,.16,0,.1,.32,.03,0,0,.35]]),
+  nut:model([['sph','#c98a45',0,.32,0,.27,.29,.27],['sph','#8a5a33',0,.47,0,.29,.14,.29],['cyl','#6d4526',0,.63,0,.04,.12,.04],['cone','#a86f34',0,.03,0,.08,.1,.08,3.1416]]),
+  peb:model([['sph','#7fd0c8',0,.2,0,.36,.2,.28,0,.4],['sph','#a7e6df',.05,.28,.02,.24,.12,.18,0,.4],['dot','#fff',.1,.37,.06,.06]])}}
+
 const trunk=t=>/^(apple|cherry|pomegranate)$/.test(t)?'apple_t_'+season():t==='bananaT'?'ban_t':t==='dateT'?'date_t':season()===3?'apple_t_3':t==='olive'?'oli_t':'cit_t';
 const G={
  soil:model([['box','#96602f',0,.02,0,.97,.1,.97],...[-.33,-.11,.11,.33].map(z=>['cyl','#a96f3a',0,.06,z,.075,.94,.1,0,0,Math.PI/2])]),
@@ -504,7 +531,7 @@ const G={
  pie:model([['cyl','#c98a4b',0,.16,0,.45,.22,.45],['cyl','#f0b65c',0,.28,0,.47,.08,.47],...[-.25,0,.25].flatMap(x=>[['box','#ffd58a',x,.34,0,.08,.04,.8],['box','#ffd58a',0,.35,x,.8,.04,.08]]),['sph','#ee2f36',0,.42,0,.08]]),
  sweater:model([['box','#e2508a',0,.4,0,.5,.55,.22],['box','#e2508a',.35,.48,0,.18,.42,.18,0,0,.45],['box','#e2508a',-.35,.48,0,.18,.42,.18,0,0,-.45],['cyl','#ff97bf',0,.7,0,.14,.08,.12],['box','#fff',0,.42,.01,.51,.09,.225],['box','#ffd23c',0,.26,.01,.51,.06,.225]]),
  soup:model([['taper','#3f86d6',0,.22,0,.46,.36,.46,Math.PI],['cyl','#fff',0,.4,0,.47,.05,.47],['cyl','#ff9a2e',0,.415,0,.41,.05,.41],['leaf','#4fae35',.05,.45,.05,.05,.1,.03,1.4],['dot','#fff3d0',-.12,.45,-.05,.07,.02,.07]]),
- ...treeModels(),...playModels(),...fishModels(),fishcake:model([['cyl','#fff',0,.05,0,.5,.05,.5],['cyl','#8fd6f5',0,.06,0,.44,.05,.44],...[[-.18,.1],[.2,.08],[0,-.2]].map(([x,z])=>['sph','#c98a3c',x,.15,z,.18,.09,.17]),['leaf','#5bb53d',.02,.2,.05,.05,.12,.04,1.3],['sph','#ffe03a',.27,.13,-.22,.09,.07,.05]]),
+ ...treeModels(),...playModels(),...fishModels(),...pet17(),fishcake:model([['cyl','#fff',0,.05,0,.5,.05,.5],['cyl','#8fd6f5',0,.06,0,.44,.05,.44],...[[-.18,.1],[.2,.08],[0,-.2]].map(([x,z])=>['sph','#c98a3c',x,.15,z,.18,.09,.17]),['leaf','#5bb53d',.02,.2,.05,.05,.12,.04,1.3],['sph','#ffe03a',.27,.13,-.22,.09,.07,.05]]),
  orange1:model([['sph','#ff9420',0,.42,0,.36,.35,.36],['dot','#e27a10',0,.76,0,.05,.02,.05],['leaf','#4fa53a',.13,.82,0,.17,.05,.09,0,0,.4]]),
  lemon1:model([['sph','#ffe03a',0,.4,0,.42,.29,.29,0,0,.5],['sph','#ffe03a',.36,.6,0,.09,.08,.08],['sph','#f2cf25',-.36,.2,0,.07,.06,.06],['leaf','#4fa53a',.2,.8,0,.17,.05,.09,0,0,-.3]]),
  cherry1:model([['sph','#d3182f',-.22,.25,0,.21],['sph','#e2243c',.24,.2,0,.21],['rod','#5c8a2c',-.1,.62,0,.02,.6,.02,0,0,-.35],['rod','#5c8a2c',.12,.6,0,.02,.64,.02,0,0,.35],['leaf','#4fa53a',.12,.92,0,.18,.05,.1,0,0,.2]]),
@@ -625,6 +652,29 @@ SP.farmer={H:1.7,s:.9,cell:.032,joints:{neck:['body',0,1.05,0],head:['neck',0,1.
  const hair=c?'#6e3b1f':'#8a5a33';return[['cyl','#f0cb74',-.055,1.455,0,.29,.03,.31,0,0,.38],['cyl','#f4d584',-.085,1.52,0,.19,.16,.19,0,0,.38],['sph','#f4d584',-.115,1.585,0,.19,.07,.19,0,0,.38],['cyl',c?'#ff6fa5':'#d8402f',-.07,1.485,0,.197,.05,.197,0,0,.38],['sph',hair,-.05,1.35,0,.215,.19,.222],['dot','#ff9d8c',.17,1.24,.12,.035,.028,.03],['dot','#ff9d8c',.17,1.24,-.12,.035,.028,.03],['dot',hair,.2,1.41,.075,.012,.011,.035],['dot',hair,.2,1.41,-.075,.012,.011,.035],
   ...(c?[['sph',hair,-.1,1.18,.17,.07,.09,.07],['sph',hair,-.11,1.05,.19,.055,.09,.055],['sph',hair,-.1,1.18,-.17,.07,.09,.07],['sph',hair,-.11,1.05,-.19,.055,.09,.055],['dot','#ff6fa5',-.11,.96,.19,.04],['dot','#ff6fa5',-.11,.96,-.19,.04],['dot','#fff',.09,1.56,.1,.04],['dot','#ffc62e',.12,1.57,.1,.02],['dot','#c4473f',.205,1.185,0,.012,.012,.04]]
    :[['sph',hair,.215,1.215,.045,.03,.027,.055,.25],['sph',hair,.215,1.215,-.045,.03,.027,.055,-.25],['dot','#c4473f',.205,1.17,0,.012,.012,.03]])]})};
+/* small animals for the petting corner, and a goat */
+SP.rabbit={mv:[.95,15,.8,.3],H:1.15,s:.8,cell:.021,joints:{neck:['body',.09,.24,0],head:['neck',.17,.32,0],tail:['body',-.24,.23,0],fl:['body',.1,.16,.06],flk:['fl',.11,.09,.06],bl:['body',-.12,.17,.085],blk:['bl',-.12,.06,.095]},
+ v:[['body',0,'a',[-.12,.2,0],[.09,.2,0],.15,.115,.06],['neck',0,'a',[.1,.25,0],[.17,.31,0],.1,.09,.06],['head',0,'a',[.2,.36,0],[.25,.345,0],.11,.09,.05],['head',2,'m',[.285,.32,.02],[.31,.32,.022],.05,.042,.03,1,'*'],['head',0,'a',[.16,.44,.045],[.08,.7,.085],.036,.042,.02,.7,'*'],['body',2,'m',[.14,.17,0],[.02,.11,0],.075,.07,.03],
+  ['fl*',0,'a',[.1,.16,.06],[.11,.09,.06],.046,.038,.03],['flk*',0,'a',[.11,.09,.06],[.12,.04,.06],.036,.034,.02],['flk*',2,'m',[.13,.032,.06],[.16,.03,.06],.036,.033,.02],['bl*',0,'a',[-.12,.17,.085],[-.1,.1,.095],.092,.062,.04],['blk*',0,'a',[-.12,.045,.095],[-.03,.036,.1],.042,.036,.02],['tail',2,'m',[-.27,.24,0],[-.28,.25,0],.062,.055,.02]],
+ paint:[],pal:[{a:'#b98a5e',b:'#8a5f3c',m:'#fff8ec'},{a:'#fffdf8',b:'#d8d0cc',m:'#fff8ec'}],eye:[.25,.4,.08,.028],extra:()=>[['sph','#ff8fa3',.355,.345,0,.016,.013,.02],...[1,-1].map(q=>['sph','#ffb3c0',.135,.585,q*.067,.014,.095,.019,q*.12,0,.3])]};
+SP.guinea={mv:[.6,17,.45,.2],H:.95,s:.76,cell:.02,joints:{neck:['body',.11,.18,0],head:['neck',.17,.2,0],tail:['body',-.24,.17,0],fl:['body',.1,.1,.07],flk:['fl',.11,.055,.07],bl:['body',-.14,.1,.075],blk:['bl',-.14,.055,.075]},
+ v:[['body',0,'a',[-.14,.17,0],[.09,.17,0],.14,.13,.06],['head',0,'a',[.19,.21,0],[.27,.175,0],.108,.07,.06],['head',2,'m',[.3,.16,0],[.315,.16,0],.055,.05,.03],['head',1,'b',[.15,.29,.085],[.12,.3,.125],.034,.026,.02,1,'*'],
+  ['fl*',2,'m',[.1,.09,.07],[.11,.05,.07],.034,.03,.02],['flk*',2,'m',[.12,.028,.07],[.15,.026,.07],.028,.026,.02],['bl*',2,'m',[-.14,.09,.075],[-.14,.05,.075],.038,.03,.02],['blk*',2,'m',[-.13,.028,.075],[-.09,.026,.075],.03,.026,.02],['tail',0,'a',[-.25,.17,0],[-.26,.17,0],.05,.045,.03]],
+ paint:[[-.16,.24,.06,.13],[.24,.28,.07,.075]],pal:[{a:'#fff6e8',b:'#b8683a',m:'#f6c9b0'},{a:'#e2a15c',b:'#4d3a3c',m:'#f6c9b0'}],eye:[.26,.235,.075,.026],extra:()=>[['sph','#e88a8f',.365,.18,0,.014,.012,.018]]};
+SP.hamster={mv:[.7,18,.4,.2],H:.9,s:.72,cell:.019,joints:{neck:['body',.06,.22,0],head:['neck',.1,.24,0],tail:['body',-.2,.14,0],fl:['body',.08,.12,.06],flk:['fl',.1,.07,.06],bl:['body',-.08,.08,.08],blk:['bl',-.08,.05,.08]},
+ v:[['body',0,'a',[-.06,.165,0],[.03,.17,0],.155,.14,.05],['body',2,'m',[.06,.13,0],[.0,.1,0],.115,.1,.03],['head',0,'a',[.12,.27,0],[.17,.25,0],.115,.095,.05],['head',2,'m',[.19,.2,.055],[.2,.195,.055],.058,.055,.03,1,'*'],['head',0,'a',[.07,.37,.07],[.06,.385,.08],.04,.034,.02,1,'*'],
+  ['fl*',2,'m',[.1,.12,.06],[.14,.1,.055],.027,.024,.02],['flk*',2,'m',[.14,.095,.055],[.165,.085,.05],.022,.02,.015],['bl*',2,'m',[-.04,.05,.085],[-.02,.035,.09],.035,.03,.02],['blk*',2,'m',[-.01,.024,.09],[.05,.022,.095],.025,.022,.015],['tail',2,'m',[-.21,.13,0],[-.22,.13,0],.025,.022,.015]],
+ paint:[[-.12,.29,0,.09]],pal:[{a:'#eeaa58',b:'#c97f35',m:'#fff6ea'},{a:'#c9c2c0',b:'#8d8588',m:'#fffdf8'}],eye:[.19,.295,.07,.027],extra:()=>[['sph','#ff8fa3',.267,.25,0,.014,.012,.017],...[1,-1].map(q=>['sph','#ffb3c0',.082,.385,q*.083,.02,.022,.012])]};
+SP.tortoise={mv:[.26,7,.25,.1],H:1,s:.84,cell:.022,joints:{neck:['body',.2,.13,0],head:['neck',.29,.17,0],tail:['body',-.24,.09,0],fl:['body',.15,.11,.13],flk:['fl',.17,.07,.15],bl:['body',-.15,.11,.13],blk:['bl',-.17,.07,.15]},
+ v:[['body',0,'w',[-.08,.16,0],[.07,.16,0],.175,.165,.03],['body',0,'a',[-.14,.085,0],[.13,.085,0],.075,.07,.02,2],['neck',0,'a',[.18,.12,0],[.28,.17,0],.055,.05,.03],['head',0,'a',[.32,.2,0],[.37,.19,0],.07,.056,.03],['fl*',0,'a',[.15,.1,.13],[.18,.07,.16],.05,.045,.03],['flk*',0,'a',[.18,.06,.16],[.2,.035,.17],.045,.04,.02],['bl*',0,'a',[-.15,.1,.13],[-.18,.07,.15],.05,.045,.03],['blk*',0,'a',[-.18,.06,.15],[-.19,.035,.16],.045,.04,.02],['tail',0,'a',[-.24,.08,0],[-.3,.06,0],.03,.012,.02]],
+ paint:[[0,.345,0,.075],[.15,.29,0,.06],[-.16,.3,0,.065],[.07,.28,.12,.062],[.07,.28,-.12,.062],[-.09,.28,.125,.065],[-.09,.28,-.125,.065],[.19,.19,.1,.05],[.19,.19,-.1,.05],[-.2,.2,.1,.055],[-.2,.2,-.1,.055]],pal:[{a:'#9aab5c',b:'#6d4a26',w:'#c79a4b'},{a:'#b9a468',b:'#54553a',w:'#a3a860'}],eye:[.365,.22,.045,.021],extra:()=>[['sph','#6d7a3c',.42,.17,0,.008,.006,.03]]};
+SP.goat={mv:[.9,9,1,.3],H:1.6,s:.86,cell:.033,joints:{neck:['body',.25,.68,0],head:['neck',.42,.93,0],tail:['body',-.38,.7,0],fl:['body',.2,.48,.1],flk:['fl',.21,.26,.1],bl:['body',-.24,.48,.11],blk:['bl',-.27,.26,.11]},
+ v:[['body',0,'a',[-.24,.58,0],[.2,.6,0],.175,.165,.1],['neck',0,'a',[.25,.68,0],[.4,.9,0],.12,.085,.09],['head',0,'a',[.43,.97,0],[.58,.9,0],.105,.07,.06],['head',2,'m',[.6,.88,0],[.63,.87,0],.068,.06,.04],['head',1,'b',[.38,1.0,.09],[.3,.93,.21],.04,.045,.03,.6,'*'],['body',2,'m',[.1,.47,0],[-.18,.46,0],.1,.1,.05],
+  ['fl*',0,'a',[.2,.5,.1],[.21,.26,.1],.075,.046,.06],['flk*',0,'a',[.21,.26,.1],[.21,.09,.1],.045,.04,.03],['flk*',1,'h',[.215,.05,.1],[.225,.045,.1],.05,.05,.02],['bl*',0,'a',[-.24,.52,.1],[-.27,.27,.11],.1,.048,.06],['blk*',0,'a',[-.27,.26,.11],[-.25,.09,.11],.046,.04,.03],['blk*',1,'h',[-.245,.05,.11],[-.235,.045,.11],.05,.05,.02],['tail',0,'a',[-.38,.7,0],[-.47,.8,0],.05,.03,.04]],
+ paint:[[-.2,.72,.08,.15],[.05,.7,-.12,.12]],pal:[{a:'#fffaf0',b:'#9a6a43',m:'#fff2dd',h:'#54413f'},{a:'#8d6a52',b:'#4d3a33',m:'#f2dfc4',h:'#33282a'}],eye:[.49,1.0,.08,.032],extra:()=>[['sph','#54413f',.695,.895,0,.012,.018,.032],...[1,-1].flatMap(q=>[['cone','#d8c7a0',.4,1.13,q*.05,.032,.17,.032,q*.12,0,.3],['cone','#c9b58a',.35,1.23,q*.063,.022,.12,.022,q*.15,0,.75]]),['cone','#fffaf0',.55,.77,0,.035,.17,.03,3.1416,0,.1]]};
+/* sizes a little closer to life: a dog is smaller than a cow, and a chicken is smaller than a dog */
+const SZ={cow:1.13,horse:1.05,camel:1.08,donkey:.86,sheep:.86,dog:.82,cat:.64,chicken:.68,duck:.64,peacock:.82,monkey:.82};
+for(const t in SZ){const q=SP[t].r=SZ[t]/SP[t].s;SP[t].s=SZ[t];SP[t].H=(SP[t].H-.55)*q+.55;SP[t].mv=[SP[t].mv[0]*Math.min(1,q**.4),SP[t].mv[1]/Math.sqrt(q),...SP[t].mv.slice(2)]}
 /* four children for the playground, numbers 5-8 */
 SP.farmer.pal.push({a:'#ff6fa5',b:'#ffd23c',s:'#f6c6a0',h:'#ffffff'},{a:'#3f86d6',b:'#ff8a45',s:'#e0a878',h:'#e2503c'},{a:'#8a5bd0',b:'#7fd36a',s:'#c98a5e',h:'#ffd23c'},{a:'#3ba58b',b:'#f2f6ff',s:'#f6c6a0',h:'#3f86d6'});
 SP.farmer.headx.push(...['#7a4322','#2f211c','#1f1714','#e0b04a'].map((h,i)=>[['sph',h,-.045,1.36,0,.215,.2,.222],['sph',h,.06,1.47,0,.17,.08,.19],...(i%2?[['sph',h,.1,1.49,.08,.08],['sph',h,.05,1.53,-.05,.09]]:[['sph',h,-.1,1.3,.26,.07,.14,.07],['sph',h,-.1,1.3,-.26,.07,.14,.07],['dot',i?'#ffd23c':'#ff6fa5',-.07,1.42,.22,.045],['dot',i?'#ffd23c':'#ff6fa5',-.07,1.42,-.22,.045]]),['dot','#ff9d8c',.17,1.24,.12,.035,.028,.03],['dot','#ff9d8c',.17,1.24,-.12,.035,.028,.03],['dot','#c4473f',.205,1.18,0,.012,.02,.05]]));
@@ -710,6 +760,11 @@ const INFO={
  horse:{f:['סוס יכול לנמנם בעמידה.','סייח נעמד על הרגליים כבר בשעות הראשונות אחרי שנולד.','האוזניים של הסוס פונות לכיוון שאליו הוא מקשיב.'],b:'סוסים עזרו לאנשים לנסוע ולעבוד בשדה אלפי שנים.',q:['איך סוס יכול לנמנם?','בעמידה','על הראש','רק במים']},
  dog:{f:['כלב מריח הרבה הרבה יותר טוב מאיתנו.','לכל כלב יש אף מיוחד משלו, כמו טביעת אצבע.'],b:'כלבים עוזרים לאנשים: מובילים עיוורים, מוצאים נעדרים ושומרים על כבשים. לפני שמלטפים כלב, שואלים את הבעלים שלו.',q:['מה עושים לפני שמלטפים כלב לא מוכר?','שואלים את הבעלים','מושכים בזנב','צועקים']},
  cat:{f:['השפמים עוזרים לחתול להרגיש אם הוא יעבור במקום צר.','חתולים ישנים יותר מחצי מהיום.','חתול מגרגר כשנעים לו, ולפעמים גם כשהוא צריך להירגע.'],b:'בחווה חתולים עוזרים לשמור על האסם מעכברים.',q:['בשביל מה לחתול שפם?','כדי להרגיש מקומות צרים','כדי לעוף','כדי לשיר']},
+ rabbit:{f:['השיניים של הארנב לא מפסיקות לגדול, והלעיסה משייפת אותן.','כשארנב שמח הוא קופץ באוויר ומתפתל.'],b:'כשמלטפים ארנב, יושבים על הרצפה ומלטפים בעדינות. לא מרימים אותו באוזניים.',q:['איך מלטפים ארנב?','בעדינות, כשיושבים','מושכים באוזניים','רצים אחריו']},
+ guinea:{f:['השרקן שורק כשהוא מתרגש, למשל כשמביאים לו אוכל.','כמו אנשים, גם השרקן צריך לקבל ויטמין C מהאוכל.'],b:'לשרקנים טוב לחיות עם חבר. אחרי שמלטפים חיות, שוטפים ידיים.',q:['מה שרקן עושה כשהוא מתרגש?','שורק','מצייר','נובח']},
+ hamster:{f:['לאוגר יש כיסים בלחיים, והוא נושא בהם אוכל.','אוגרים ערים בעיקר בלילה.'],b:'אוגר הוא קטן ועדין, לכן מחזיקים אותו נמוך, בשתי ידיים.',q:['מה יש לאוגר בלחיים?','כיסים לאוכל','קפיצים','פעמון']},
+ tortoise:{f:['השריון של הצב הוא חלק מהשלד שלו, והוא לא יכול לצאת ממנו.','צב מרגיש כשנוגעים לו בשריון.'],b:'צבי יבשה חיים הרבה שנים, לפעמים יותר מאנשים. צב שפוגשים בטבע משאירים בטבע.',q:['האם צב יכול לצאת מהשריון?','לא, הוא חלק מהגוף','כן, בכל ערב','רק בקיץ']},
+ goat:{f:['האישונים של העז הם מלבנים, וכך היא רואה רחוק לצדדים.','עיזים מטפסות מצוין, גם על סלעים.'],b:'מחלב עיזים מכינים גבינה ויוגורט.',q:['מה עיזים אוהבות לעשות?','לטפס','לצלול','לעוף']},
  duck:{f:['הנוצות של הברווז מצופות בשומן, ולכן המים מחליקים מהן.','יש לו קרום בין האצבעות, והוא חותר איתו כמו עם סנפירים.'],b:'ברווזים אוכלים חלזונות וחרקים, וכך עוזרים לגינה.',q:['למה ברווז לא נרטב?','כי הנוצות שלו מצופות בשומן','כי הוא קופץ','כי יש לו מטרייה']},
  donkey:{f:['חמור זוכר דרכים ומקומות במשך שנים.','האוזניים הגדולות עוזרות לו לשמוע מרחוק וגם להתקרר.','חמור שעוצר הוא לא עקשן. הוא זהיר ובודק שבטוח.'],b:'חמורים עזרו לאנשים לשאת משאות בדרכים קשות.',q:['למה חמור עוצר לפעמים?','כי הוא זהיר','כי הוא כועס','כי הוא רוקד']},
  peacock:{f:['רק לטווס הזכר יש זנב גדול וצבעוני. הנקבה חומה ברובה.','נוצות הזנב נושרות פעם בשנה וצומחות מחדש.'],b:'העיגולים שעל הנוצות נראים כמו עיניים. כך הטווס מרשים את הנקבות.',q:['למי יש זנב גדול וצבעוני?','לזכר','לנקבה','לגוזל']},
@@ -739,7 +794,7 @@ const TH={};
   else if(c.id==='mill'){o=new T3.Group;o.add(mesh(G.mill));const b=mesh(G.blades);b.position.set(1,1.75,1.74);b.rotation.z=.5;o.add(b)}
   else if(c.g){o=new T3.Group;o.add(mesh(G[{apple:'apple_t',cherry:'apple_t',pomegranate:'apple_t',olive:'oli_t',bananaT:'ban_t',dateT:'date_t'}[c.id]||'cit_t']),mesh(G[c.id+'_f']))}
   else if(c.id==='fence'){o=new T3.Group;const a=mesh(G.post),b=mesh(G.post),r=mesh(G.rail);b.position.x=1;o.add(a,b,r)}else if(c.k==='food')o=mesh(G[c.m]);else if(c.id==='gate'){o=new T3.Group;const a=mesh(G.gdoor);a.position.x=-.4;o.add(mesh(G.gpost),a)}else if(c.id==='trough'){o=new T3.Group;o.add(mesh(G.trough),mesh(G.h_f_hay))}else if(c.id==='drink'){o=new T3.Group;const w=mesh(G.drinkw);w.position.y=.33;o.add(mesh(G.drink),w)}else if(c.id==='water'){o=new T3.Group;for(const [x,z] of[[0,0],[1,0],[1,1]]){const a=mesh(G.wsand),b=mesh(G.wcirc);a.position.set(x,0,z);b.position.set(x,.01,z);o.add(a,b)}for(const [x,z,q] of[[0,0,0],[1,0,-1.571]]){const a=mesh(G.wsx),b=mesh(G.wx);a.position.set(x,0,z);b.position.set(x,.01,z);a.rotation.y=b.rotation.y=q;o.add(a,b)}const l=mesh(G.lily);l.position.set(1,.02,.9);o.add(l)}else o=mesh(G[c.id]);shot(c.id,o)}
- for(const i of['egg','milk','wool','shoe','coin','basket','hoe','can','seeds','arrows','eraser','lens','bone','yarn','duckegg','clover','feather','banana','dates','berry1','orange1','lemon1','cherry1','pomegranate1','olive1',...Object.keys(RC)])shot(i,mesh(G[i]));shot('tractor',makeTractor());shot('farmer',makeAnimal('farmer',0));shot('farmer1',makeAnimal('farmer',1));for(const k of[2,3,4,9,10])shot('cust'+k,makeAnimal('farmer',k));for(const k of['cone1','slice1','rod','giftbox',...Object.keys(G).filter(k=>/^fs_/.test(k))])shot(k,mesh(G[k]));for(const k of[5,6,7,8])shot('kid'+k,makeAnimal('farmer',k));TH.sea=TH.castle;TH.play=TH.slide}
+ for(const i of['egg','milk','wool','shoe','coin','basket','hoe','can','seeds','arrows','eraser','lens','bone','yarn','duckegg','puff','bow','nut','peb','clover','feather','banana','dates','berry1','orange1','lemon1','cherry1','pomegranate1','olive1',...Object.keys(RC)])shot(i,mesh(G[i]));shot('tractor',makeTractor());shot('farmer',makeAnimal('farmer',0));shot('farmer1',makeAnimal('farmer',1));for(const k of[2,3,4,9,10])shot('cust'+k,makeAnimal('farmer',k));for(const k of['cone1','slice1','rod','giftbox',...Object.keys(G).filter(k=>/^fs_/.test(k))])shot(k,mesh(G[k]));for(const k of[5,6,7,8])shot('kid'+k,makeAnimal('farmer',k));TH.sea=TH.castle;TH.play=TH.slide}
 R.shadowMap.needsUpdate=true;
 
 const sc=new T3.Scene;sc.background=new Color('#a5d860').convertSRGBToLinear();sc.fog=new T3.Fog(new Color('#9fce66').convertSRGBToLinear(),40,90);
@@ -818,10 +873,10 @@ const dol=[0,1].map(i=>({t:4+i*5,x:0,z:-14,d:1,s:0}));let seaSnd=2;
 function moveSea(dt){if(!S.map)return;const P1=seaGeo.attributes.position,P2=foamGeo.attributes.position,x0=Math.round(tx)-70,edge=x=>-8.9+Math.sin(now*.8)*.4+Math.sin(x*.55+now*.6)*.28+Math.sin(x*1.7-now*.9)*.12;
  for(let i=0;i<=SN;i++){const far=i===0?-500:i===SN?500:0,x=x0+i,e=edge(x);for(let r=0;r<4;r++)P1.setXYZ(r*(SN+1)+i,x+far,-.02,r?-9+seaZ[r]:e);const w=.3+Math.sin(x*.9+now)*.12;P2.setXYZ(i,x+far,-.012,e+.05);P2.setXYZ(SN+1+i,x+far,-.012,e-w)}P1.needsUpdate=P2.needsUpdate=true;
  if((seaSnd-=dt)<0){seaSnd=4.5+Math.random()*2;if(ac&&!S.mute&&tz<6&&!document.hidden){noise(ac.currentTime,1.6,.05,700);noise(ac.currentTime+.5,1.8,.035,1500)}}
- for(const d of dol){d.t-=dt;if(d.t<0){if(d.t<-1.7){d.t=7+Math.random()*9;d.s=0;burst(d.x+d.d*2.6,.05,d.z,['#fff','#c9f1ff'],14,2.6,7)}else if(!d.s){d.s=1;d.x=tx+Math.random()*16-10;d.z=-12-Math.random()*5;d.d=Math.random()<.5?1:-1;burst(d.x,.05,d.z,['#fff','#c9f1ff'],10,2.2,7)}}}}
+ for(const d of dol){d.t-=dt;if(d.t<0){if(d.t<-1.7){d.t=7+Math.random()*9;d.s=0;burst(d.x+d.d*2.6,.05,d.z,['#fff','#c9f1ff'],14,2.6,7)}else if(!d.s){d.s=1;d.x=tx+Math.random()*16-10;d.z=sailing?Math.min(-12,F.boat.z-2.5-Math.random()*4):-12-Math.random()*5;d.d=Math.random()<.5?1:-1;burst(d.x,.05,d.z,['#fff','#c9f1ff'],10,2.2,7)}}}}
 /* drawn with the other instanced things */
-function drawSea(){if(!S.map||tz>26)return;for(const d of dol)if(d.t<0&&d.s){const u=-d.t/1.7;live.put('dolph',d.x+d.d*u*2.6,Math.sin(u*3.1416)*1.35-.25,d.z,d.d>0?0:3.1416,1.15,undefined,Math.cos(u*3.1416)*.95)}
- const bx=((now*.45)%90)-45+Math.round(tx/90)*90;live.put('sailb',bx,-.05+Math.sin(now*1.3)*.05,-19,0,1.5,undefined,Math.sin(now*1.1)*.05);
+function drawSea(){if(!S.map||tz>26)return;for(const o of buildG.children)if(o.userData.i?.t==='boat')o.visible=F.boat?.i!==o.userData.i;for(const d of dol)if(d.t<0&&d.s){const u=-d.t/1.7;live.put('dolph',d.x+d.d*u*2.6,Math.sin(u*3.1416)*1.35-.25,d.z,d.d>0?0:3.1416,1.15,undefined,Math.cos(u*3.1416)*.95)}
+ const bx=((now*.45)%90)-45+Math.round(tx/90)*90;live.put('sailb',bx,-.05+Math.sin(now*1.3)*.05,sailing?-37:-19,0,1.5,undefined,Math.sin(now*1.1)*.05);
  for(let i=0;i<34;i++){const x=Math.floor(tx/60)*60+rnd(i,3)*120-30,z=-11-rnd(i,7)*22,w=Math.sin(now*.7+i*2);if(w>-.2)live.put('glint',x+Math.sin(now*.3+i)*.5,-.06,z,0,1.2+w)}
  for(let i=0;i<3;i++){const x=bounds[0]+2+rnd(i,11)*Math.max(6,bounds[1]-bounds[0]-4)+Math.sin(now*.35+i*2)*1.6,z=-7.4+i*2+Math.sin(now*.2+i)*.4;if(owned(Math.floor(x),Math.floor(z))&&!at(Math.floor(x),Math.floor(z)))live.put('crab',x,Math.abs(Math.sin(now*9+i))*.015,z,-1.571,1)}}
 
@@ -877,6 +932,7 @@ const sfx=(n)=>{if(!ac||S.mute)return;const t=ac.currentTime;({
  cow(){tone(45,t,.95,.17,'sawtooth',master,-4);tone(52,t+.04,.8,.06,'triangle',master,-4)},
  dog(){for(const q of[0,.2]){noise(t+q,.07,.35,700);tone(58,t+q,.11,.14,'sawtooth',master,-7)}},
  cat(){tone(76,t,.2,.09,'triangle',master,6);tone(82,t+.17,.35,.09,'triangle',master,-9)},
+ hamster(){for(let i=0;i<4;i++)tone(92+i%2*3,t+i*.07,.05,.06,'sine',master,4)},rabbit(){tone(84,t,.07,.07,'sine',master,4);tone(88,t+.1,.08,.06,'sine',master,4)},guinea(){for(const q of[0,.17,.34])tone(83,t+q,.13,.08,'sine',master,9)},tortoise(){tone(52,t,.18,.08,'sine',master,-3)},goat(){for(let i=0;i<6;i++)tone(68+(i%2)*1.4,t+i*.065,.08,.07,'sawtooth')},
  duck(){for(let i=0;i<3;i++)tone(66,t+i*.16,.11,.08,'square',master,-4)},
  peacock(){tone(77,t,.28,.08,'sawtooth',master,7);tone(84,t+.25,.35,.08,'sawtooth',master,-10)},
  monkey(){for(let i=0;i<6;i++)tone(66+i*2.5,t+i*.09,.08,.13,'sine',master,5)},
@@ -915,13 +971,15 @@ function free(id,x,z,self,r=0,s=0){let ok=true;const up=C[id]?.over;foot({t:id,x
 function apply(x,z,start){ // one touched cell with the current tool
  const i=at(x,z),cx=x+.5,cz=z+.5;
  if(place==='gate'&&/fence|hedge/.test(at(x,z)?.t)){const o=at(x,z),c=V('gate','cost');if(S.coins<c)return poor(cx,cz);S.coins-=c;did({mv:[[o,{t:o.t}]],c});o.t='gate';popT.set(o,now);sfx('build');return done()} // a gate goes straight into a fence
- if(place){[x,z]=mid(x,z,place,prot);const c=V(place,'cost');if(!free(place,x,z,null,prot)){if(start)sfx('no');return}if(S.coins<c){poor(cx,cz);return}
+ if(place){[x,z]=mid(x,z,place,prot);const c=V(place,'cost');if(!free(place,x,z,null,prot)){if(start)sfx('no');return}if(S.coins<c){poor(cx,cz);return}if(place==='petpen')return stampPen(x,z,c);
   S.coins-=c;const n={t:place,x,z};if(isF(place))n.at=Date.now();if(place==='trough')Object.assign(n,{fd:'f_hay',n:MEALS});if(place==='drink')n.n=MEALS;if(prot||FK.test(place))n.r=prot;if(C[place].col)n.c=0;S.items.push(n);placed(n,c,C[place].w*C[place].h===1?place:0);index();popT.set(n,now);const [w,h]=dims(n);burst(x+w/2,.3,z+h/2,['#fff','#e9d7b0','#d3c099'],14,3.5);sfx(w>1?'build':'pop');doBuild();doCust();if(place==='garage'||blocked())goHome();if(C[place].k==='build')goal('build');gain(C[place].xp);
   if(w*h>1)setPlace(null);return done()}
  if(!owned(x,z)){if(start&&edge.has(ck(x,z)))buyLand(ck(x,z));return}
  if(tool==='hand'){if(ready(i)){harvest(i);farmerTo('pick',x,z);done()}else if(start&&i&&C[i.t]?.col){i.c=((i.c||0)+1)%5;doBuild();popT.set(i,now);sfx('pop');done()}
   else if(start&&i&&i.t==='gate'){i.o=i.o?0:1;popT.set(i,now);sfx('plant');goal('gate');done()}
   else if(start&&i&&/^(barn|stall|bakery)$/.test(i.t)){sfx('pop');market({barn:'store',stall:'stall',bakery:'kitchen'}[i.t])}
+  else if(start&&i&&i.t==='boat')boatAsk(i)
+  else if(start&&i&&i.t==='petsign'){sfx('pop');visDlg()}
   else if(start&&i&&i.t==='path'){sfx('pop');visDlg()}
   else if(start&&i&&i.t==='trough')feed(i)
   else if(start&&i&&i.t==='drink'){if(i.n>=MEALS)float('מלא',cx,.9,cz);else{i.n=MEALS;popT.set(i,now);burst(cx,.6,cz,['#8fd6f5','#fff'],14,2.2);sfx('water');farmerTo('can',x,z);goal('feed');herd.forEach(h=>{if(!h.to&&!h.eat)h.wait=Math.random()*1.5});done()}}
@@ -1003,9 +1061,9 @@ function lead(x,z){ // the chosen animals walk (or, over a closed fence, leap) t
 const turn=(h,dx,dz,dt,k=6)=>{let w=Math.atan2(-dz,dx)-h.g.rotation.y;w=Math.atan2(Math.sin(w),Math.cos(w));h.g.rotation.y+=w*Math.min(1,dt*k);return Math.abs(w)};
 /* ================= The farmer: joins in whatever the player does, drives the tractor, and works by himself when free =================
    S.fj says which jobs he does alone: h harvest, w water, p pet the animals, g collect their gifts */
-const F={g:new T3.Group,b:null,path:null,to:null,want:null,act:null,ride:0,ph:0,wait:2,leap:null,off:0,held:null};sc.add(F.g);
+let F={g:new T3.Group,b:null,path:null,to:null,want:null,act:null,ride:0,ph:0,wait:2,leap:null,off:0,held:null};const ME=F;sc.add(F.g);
 /* babies: a.b grows from 0 to 1, and then the animal is an adult */
-const BABY={chicken:'אפרוח',sheep:'טלה',cow:'עגל',horse:'סייח',dog:'גור כלבים',cat:'גור חתולים',duck:'ברווזון',donkey:'עייר',peacock:'גוזל טווס',monkey:'קופיף',camel:'גמל צעיר'};
+const BABY={hamster:'גור אוגרים',guinea:'גור שרקנים',rabbit:'ארנבון',tortoise:'צב קטן',goat:'גדי',chicken:'אפרוח',sheep:'טלה',cow:'עגל',horse:'סייח',dog:'גור כלבים',cat:'גור חתולים',duck:'ברווזון',donkey:'עייר',peacock:'גוזל טווס',monkey:'קופיף',camel:'גמל צעיר'};
 const NAMES=['לולה','שוקו','בוטן','נמש','פיצי','סוכריה','דובי','קינמון','לימון','צ׳יפס','גלידה','רעם','פופקורן','עננה','שמש','טופי','מוקה','בלו','ג׳וני','קוקו','וניל','פלפל','דובדבן','רוקי'];
 const kid=a=>a.b!=null, gift=a=>!kid(a)&&prog(a,a.t)>=1, nm=a=>a.n||(a.n=any(NAMES));
 function shape(h){const b=kid(h.a)?h.a.b:1,k=kid(h.a);h.g.scale.setScalar(SP[h.a.t].s*(k?.42+.45*b:1));h.g.userData.b.head.scale.setScalar(k?1.42-.32*b:1)}
@@ -1027,8 +1085,8 @@ function myHerd(t){const T={},q=br();for(const a of S.animals)(T[a.t]=T[a.t]||[]
    <h3 style="margin:4px 0 8px">מי גר בחווה? נוגעים כדי לראות ולמכור</h3>${back?`<div class="row" style="margin-bottom:10px">${back}</div>`:''}<div class="cards">${Object.keys(T).map(k=>`<button class="card" data-kind="${k}"><img src="${TH[k]}" alt="">${C[k].n}<br><span class="pr"><b>${T[k].length}</b></span></button>`).join('')||'<p>אין עדיין חיות.</p>'}</div>`));
  const on=(k,f)=>$('box').querySelectorAll(k).forEach(b=>b.onclick=()=>f(b));on('#hb',()=>myHerd());on('#hu',()=>{undo();myHerd(t)});on('[data-kind]',b=>{sfx('pop');myHerd(b.dataset.kind)});on('[data-br]',b=>{q.m=b.dataset.br;S.bt=Date.now();sfx('pop');done();myHerd()});on('[data-mx]',b=>{q.max=+b.dataset.mx;sfx('pop');done();myHerd()});on('[data-sell1]',b=>{const a=T[t][b.dataset.sell1];sold(a);myHerd(t)})}
 /* riding: F.mount is the animal under the farmer; the player steers it */
-const RIDE={horse:[0,1.13],donkey:[0,.95],camel:[.24,1.36]};
-function rideOn(h){endFish();if(job||jobs.length||T.on||!RIDE[h.a.t]||kid(h.a))return sfx('no');sel=null;F.want=F.cur=F.act=F.path=F.to=null;hold('');h.to=h.path=h.eat=null;h.food=0;F.board=0;hopTo(h.g.position.x,h.g.position.z);F.upon=h;tool='hand';sfx(h.a.t);goal('ride');ui()}
+const RIDE={horse:[0,1.13],donkey:[0,.95],camel:[.24,1.36]};for(const t in RIDE)RIDE[t]=RIDE[t].map(v=>v*SP[t].r);
+function rideOn(h){if(F.boat)return sfx('no');endFish();if(job||jobs.length||T.on||!RIDE[h.a.t]||kid(h.a))return sfx('no');sel=null;F.want=F.cur=F.act=F.path=F.to=null;hold('');h.to=h.path=h.eat=null;h.food=0;F.board=0;hopTo(h.g.position.x,h.g.position.z);F.upon=h;tool='hand';sfx(h.a.t);goal('ride');ui()}
 function rideOff(){const h=F.mount;F.upon=null;if(!h)return;F.mount=null;h.path=h.to=null;h.wait=3;const p=F.g.position;p.y=0;who='farmer';const x=Math.floor(p.x),z=Math.floor(p.z),c=[...DIR,[1,1],[-1,1],[1,-1],[-1,-1]].map(([a,b])=>[x+a,z+b]).find(([a,b])=>pass(a,b))||[x,z];who=null;hopTo(c[0]+.5,c[1]+.5);F.wait=2;ui()}
 function rideStep(h,dt){const p=h.g.position,kx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),ky=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0),v=({horse:5,donkey:3.4,camel:4})[h.a.t]*dt;let dx=0,dz=0,go=0;who='farmer';
  if((kx||ky)&&$('ov').hidden){h.path=h.to=null;dx=kx-ky;dz=-kx-ky;const l=Math.hypot(dx,dz);dx/=l;dz/=l;go=v}
@@ -1044,12 +1102,12 @@ function selBar(){const a=sel.a,L=Math.max(0,Math.ceil((1-prog(a,a.t))*V(a.t,'ti
 function rename(){const a=sel.a;dlg(`<h2>איך קוראים לי?</h2><img src="${TH[a.t]}" width="130" height="130" alt=""><form id="nf" class="row c"><input id="nin" value="${esc(nm(a))}" maxlength="14" aria-label="שם החיה" style="font-size:22px;text-align:center;width:200px"><button class="big">שמירה</button></form>`,1);$('nin').select();$('nf').onsubmit=e=>{e.preventDefault();a.n=$('nin').value.trim()||a.n;close();sfx('pop');done()}}
 /* a meal halves the time that is left until the gift, and so does a drink */
 const sooner=a=>{if(a.b==null)a.at-=(1-prog(a,a.t))*V(a.t,'time')*500/S.speed};
-const FJ={f:1,h:0,w:1,p:1,g:0},fj=k=>S.fj&&S.fj[k]!=null?S.fj[k]:FJ[k];
+const FJ={f:1,h:0,w:1,p:1,g:0},fj=k=>F.j?F.j[k]:S.fj&&S.fj[k]!=null?S.fj[k]:FJ[k];
 function dress(){TH.me=null;const p=F.g.position.clone(),q=F.g.rotation.y;sc.remove(F.g);F.g=makeMe(ch());F.heldK='';F.b=F.g.userData.b;F.held=null;F.g.position.copy(p);F.g.rotation.y=q;sc.add(F.g)}
-function placeFarmer(){dress();Object.assign(F,{path:null,to:null,want:null,cur:null,act:null,ride:0,mount:null,upon:null,board:0,leap:null,wait:2});who='farmer';let x=S.fx??11,z=S.fz??5;if(!pass(Math.floor(x),Math.floor(z))){const [a,b]=[bounds[0]+8,bounds[2]+8];x=a+.5;z=b+.5;for(let r=0;r<20;r++){let ok=0;for(let u=-r;u<=r&&!ok;u++)for(let v=-r;v<=r&&!ok;v++)if(pass(a+u,b+v)){x=a+u+.5;z=b+v+.5;ok=1}if(ok)break}}who=null;F.g.position.set(x,0,z)}
+function placeFarmer(){dress();Object.assign(F,{path:null,to:null,want:null,cur:null,act:null,ride:0,mount:null,upon:null,board:0,leap:null,wait:2});who='farmer';let x=S.fx??11,z=S.fz??5;if(!pass(Math.floor(x),Math.floor(z))){const [a,b]=[bounds[0]+8,bounds[2]+8];x=a+.5;z=b+.5;for(let r=0;r<20;r++){let ok=0;for(let u=-r;u<=r&&!ok;u++)for(let v=-r;v<=r&&!ok;v++)if(pass(a+u,b+v)){x=a+u+.5;z=b+v+.5;ok=1}if(ok)break}}who=null;F.g.position.set(x,0,z);F.boat=null;sailing=0;boatG.visible=false;syncCrew(1)}
 function hold(k){if(F.heldK===k&&F.held)return;if(F.held)F.held.parent.remove(F.held);F.held=null;F.heldK=k;const m={hoe:'hoe',plant:'seeds',can:'can',pick:'basket',fill:'sack',rod:'rod'}[k];if(!m)return;const o=mesh(G[m]);o.scale.setScalar(k==='rod'?1.05:k==='hoe'?.75:.5);o.position.set(k==='hoe'?.1:.04,k==='hoe'?-.5:k==='rod'?-.2:-.42,0);F.b.flkR.add(o);F.held=o}
 /* the player did something here: he hurries over and joins in */
-function farmerTo(k,x,z,h){if(F.ride||F.mount||F.upon||jobs.length||job||T.on)return;endFish();F.want={k,x:x+.5,z:z+.5,h,run:1}}
+function farmerTo(k,x,z,h){if(rests())return sendHelper({k,x:x+.5,z:z+.5,h,run:1});if(F.boat)return;if(F.ride||F.mount||F.upon||jobs.length||job||T.on)return;endFish();F.want={k,x:x+.5,z:z+.5,h,run:1}}
 function walkTo(x,z,near){const p=F.g.position;who='farmer';const X=Math.floor(x),Z=Math.floor(z),w=route(p.x,p.z,(a,b)=>near?Math.abs(a-X)+Math.abs(b-Z)<=near:a===X&&b===Z,4000);who=null;F.to=null;if(w){F.path=w.slice(1);return true}F.path=null;return false}
 function hopTo(x,z){const p=F.g.position;F.leap={x:p.x,z:p.z,X:x,Z:z,t:0};F.path=F.to=null}
 function start(w){F.want=null;F.cur=w;const p=F.g.position;if(w.h){w.x=w.h.g.position.x;w.z=w.h.g.position.z}
@@ -1057,45 +1115,49 @@ function start(w){F.want=null;F.cur=w;const p=F.g.position;if(w.h){w.x=w.h.g.pos
  if(Math.hypot(w.x-p.x,w.z-p.z)<1.15){F.path=F.to=null;return}
  if(!walkTo(w.x,w.z,1)){who='farmer';const c=DIR.map(([a,b])=>[Math.floor(w.x)+a,Math.floor(w.z)+b]).find(([a,b])=>pass(a,b));who=null;c?hopTo(c[0]+.5,c[1]+.5):F.cur=null}}
 function chore(){ // something to do alone, nearest first
- const p=F.g.position,near=L=>L.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
- if(fj('f')){const i=near(S.items.filter(i=>(i.t==='trough'&&i.fd||i.t==='drink')&&!(i.n>0)));if(i){const b=near(S.items.filter(q=>q.t===(i.t==='drink'?'well':'barn'))),w={k:i.t==='drink'?'can':'fill',x:i.x+.5,z:i.z+.5,i,own:1,fill:1};if(b)w.via={x:b.x+dims(b)[0]/2,z:b.z+dims(b)[1]+.3};return w}}
- if(fj('h')){const i=near(S.items.filter(ready));if(i)return{k:'pick',x:i.x+.5,z:i.z+.5,i,own:1}}
- if(fj('g')){const h=herd.filter(h=>gift(h.a)&&!h.leap)[0];if(h)return{k:'pet',h,own:1}}
- if(fj('w')&&Math.random()<.7){const i=near(S.items.filter(i=>i.t==='plot'&&i.c&&!i.w&&prog(i,i.c)<.9));if(i)return{k:'can',x:i.x+.5,z:i.z+.5,i,own:1}}
- if(fj('p')&&herd.length&&Math.random()<.7){const h=herd[Math.random()*herd.length|0];if(!h.leap&&!flock.has(h))return{k:'pet',h,own:1}}
+ if(F===ME&&rests()){F.wait=4;return null}
+ const p=F.g.position,X=taken(),near=L=>L.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
+ if(fj('f')){const i=near(S.items.filter(i=>(i.t==='trough'&&i.fd||i.t==='drink')&&!(i.n>0)&&!X.has(i)));if(i){const b=near(S.items.filter(q=>q.t===(i.t==='drink'?'well':'barn'))),w={k:i.t==='drink'?'can':'fill',x:i.x+.5,z:i.z+.5,i,own:1,fill:1};if(b)w.via={x:b.x+dims(b)[0]/2,z:b.z+dims(b)[1]+.3};return w}}
+ if(fj('h')){const i=near(S.items.filter(i=>ready(i)&&!X.has(i)));if(i)return{k:'pick',x:i.x+.5,z:i.z+.5,i,own:1}}
+ if(fj('g')){const h=herd.filter(h=>gift(h.a)&&!h.leap&&!X.has(h))[0];if(h)return{k:'pet',h,own:1}}
+ if(fj('w')&&Math.random()<.7){const i=near(S.items.filter(i=>i.t==='plot'&&i.c&&!i.w&&!X.has(i)&&prog(i,i.c)<.9));if(i)return{k:'can',x:i.x+.5,z:i.z+.5,i,own:1}}
+ if(fj('p')&&herd.length&&Math.random()<.7){const h=herd[Math.random()*herd.length|0];if(!h.leap&&!flock.has(h)&&!h.pal&&!X.has(h))return{k:'pet',h,own:1}}
+ if(F!==ME&&F.j.w&&Math.random()<.6){const L=S.items.filter(i=>i.t==='plot'&&!X.has(i));if(L.length){const i=any(L);return{k:'hoe',x:i.x+.5,z:i.z+.5,i,own:1}}} // looks after the beds
  return null}
 function finish(w){if(!w.own)return;
  if(w.fill){if(S.items.includes(w.i)){w.i.n=MEALS/2;popT.set(w.i,now);burst(w.x,.5,w.z,w.i.t==='drink'?['#8fd6f5','#fff']:['#edc255','#fff'],9,2);sfx(w.i.t==='drink'?'water':'dig');done()}return}
  if(w.i&&S.items.includes(w.i)){if(w.k==='pick'&&ready(w.i)){harvest(w.i);done()}else if(w.k==='can'&&w.i.c&&!w.i.w&&!ready(w.i)){soak(w.i);done()}}
  if(w.h&&herd.includes(w.h)){if(fj('g')&&gift(w.h.a))collect(w.h,1);else{const q=w.h.g.position;w.h.hop=.5;float('♥',q.x,SP[w.h.a.t].H*.8,q.z,'h')}}}
 function moveFarmer(dt){
- const g=F.g,p=g.position,b=F.b;let walk=0,air=0;const busy=job||jobs.length||T.on;if(busy&&(F.mount||F.upon))rideOff();
- if(F.mount){const q=F.mount.g,[u,y]=RIDE[F.mount.a.t],c=Math.cos(q.rotation.y),n=Math.sin(q.rotation.y);p.set(q.position.x+u*c,q.position.y+y-.5,q.position.z-u*n);g.rotation.y=q.rotation.y}
+ const g=F.g,p=g.position,b=F.b;let walk=0,air=0;const busy=F===ME&&(job||jobs.length||T.on);if(busy&&(F.mount||F.upon))rideOff();if(busy&&F.boat)ashore();
+ if(F.boat){boatStep(dt);if(F.boat)walk=0}
+ else if(F.mount){const q=F.mount.g,[u,y]=RIDE[F.mount.a.t],c=Math.cos(q.rotation.y),n=Math.sin(q.rotation.y);p.set(q.position.x+u*c,q.position.y+y-.5,q.position.z-u*n);g.rotation.y=q.rotation.y}
  else if(F.ride){ // sitting on the tractor
   const c=Math.cos(tractor.rotation.y),n=Math.sin(tractor.rotation.y);p.set(tractor.position.x-.36*c,.42+tractor.position.y,tractor.position.z+.36*n);g.rotation.y=tractor.rotation.y;
   F.off=busy?0:F.off+dt;if(F.off>1.2){F.ride=0;F.off=0;who='farmer';const o=[];for(let r=1;r<4&&!o.length;r++)for(let u=-r;u<=r;u++)for(let v=-r;v<=r;v++){const x=Math.floor(tractor.position.x)+u,z=Math.floor(tractor.position.z)+v;if(pass(x,z))o.push([Math.hypot(x+.5-tractor.position.x,z+.5-tractor.position.z)+(Math.hypot(x+.5-tractor.position.x,z+.5-tractor.position.z)<1?9:0),x,z])}who=null;o.sort((a,b)=>a[0]-b[0]);p.y=0;if(o[0])hopTo(o[0][1]+.5,o[0][2]+.5);F.wait=1.5}}
  else if(F.leap){const l=F.leap,d=Math.hypot(l.X-l.x,l.Z-l.z);l.t=Math.min(1,l.t+dt/Math.max(.45,d/7));p.x=l.x+(l.X-l.x)*l.t;p.z=l.z+(l.Z-l.z)*l.t;air=Math.sin(l.t*Math.PI)*(.55+d*.07);turn({g},l.X-l.x,l.Z-l.z,dt,14);if(l.t>=1){F.leap=null;if(F.board){F.board=0;F.ride=1}else if(F.upon){F.mount=F.upon;F.upon=null;ui()}}}
  else{
   if(busy&&!F.board){hold('');F.want=F.cur=F.act=null;const d=Math.hypot(tractor.position.x-p.x,tractor.position.z-p.z);if(d<1.9){F.board=1;hopTo(tractor.position.x,tractor.position.z)}else if(!F.path&&!F.to){if(!walkTo(tractor.position.x,tractor.position.z,1)){F.board=1;hopTo(tractor.position.x,tractor.position.z)}}}
-  if(FS){if(busy)endFish();else{F.want=F.cur=F.act=null;if(FS.cam>0&&!pt.size){FS.cam-=dt;const e=Math.min(1,dt*3.2),k=D*.06;tx+=(FS.X+k-tx)*e;tz+=(FS.Z+k-tz)*e;setCam()}if(!F.path&&!F.to){FS.here=1;fishStep(dt)}}}
+  if(FS&&F===ME){if(busy)endFish();else{F.want=F.cur=F.act=null;if(FS.cam>0&&!pt.size){FS.cam-=dt;const e=Math.min(1,dt*3.2),k=D*.06;tx+=(FS.X+k-tx)*e;tz+=(FS.Z+k-tz)*e;setCam()}if(!F.path&&!F.to){FS.here=1;fishStep(dt)}}}
   if(!busy&&F.want&&!F.act)start(F.want);
-  if(F.act){const w=F.cur;if(w?.h)turn({g},w.h.g.position.x-p.x,w.h.g.position.z-p.z,dt);else if(w)turn({g},w.x-p.x,w.z-p.z,dt);if((F.act.t-=dt)<0){const w2=F.cur;F.act=F.cur=null;F.wait=.8+Math.random()*1.5;if(w2){finish(w2);S.fx=+p.x.toFixed(1);S.fz=+p.z.toFixed(1)}}}
+  if(F.act){const w=F.cur;if(w?.h)turn({g},w.h.g.position.x-p.x,w.h.g.position.z-p.z,dt);else if(w)turn({g},w.x-p.x,w.z-p.z,dt);if((F.act.t-=dt)<0){const w2=F.cur;F.act=F.cur=null;F.wait=.8+Math.random()*1.5;if(w2){finish(w2);if(F===ME){S.fx=+p.x.toFixed(1);S.fz=+p.z.toFixed(1)}}}}
   else{
    if(!F.to&&F.path){if(F.path.length){let k=0;who='farmer';while(k+1<F.path.length&&k<14&&clear(p.x,p.z,...F.path[k+1]))k++;who=null;F.to=F.path[k];F.path.splice(0,k+1)}else F.path=null}
-   if(F.to){const dx=F.to[0]-p.x,dz=F.to[1]-p.z,d=Math.hypot(dx,dz),run=busy?5.2:F.cur?.run||FS?4.6:1.7,v=run*dt;turn({g},dx,dz,dt,12);walk=run>3?1.5:1;F.ph+=dt*(run>3?14:8);if(d<=v){p.x=F.to[0];p.z=F.to[1];F.to=null}else{p.x+=dx/d*v;p.z+=dz/d*v}}
+   if(F.to){const dx=F.to[0]-p.x,dz=F.to[1]-p.z,d=Math.hypot(dx,dz),run=busy?5.2:F.cur?.run||(FS&&F===ME)?4.6:1.7,v=run*dt;turn({g},dx,dz,dt,12);walk=run>3?1.5:1;F.ph+=dt*(run>3?14:8);if(d<=v){p.x=F.to[0];p.z=F.to[1];F.to=null}else{p.x+=dx/d*v;p.z+=dz/d*v}}
    else if(F.cur&&!F.path&&!busy&&F.cur.via){F.cur.via=null;hold(F.cur.k);burst(p.x,.6,p.z,['#edc255','#fff'],5,1.5);start(F.cur)}
    else if(F.cur&&!F.path&&!busy){const w=F.cur;if(w.h&&Math.hypot(w.h.g.position.x-p.x,w.h.g.position.z-p.z)>2.2&&(w.n=(w.n||0)+1)<4)start(w);else{if(w.h){w.h.to=w.h.path=null;w.h.wait=2.5}hold(w.k);F.act={k:w.k,t:w.own?1.5:.75,T:w.own?1.5:.75}}}
-   else if(!busy&&!FS&&!F.path&&(F.wait-=dt)<0){const w=chore();if(w)start(w);else{F.wait=2+Math.random()*3;for(let k=0;k<8;k++){const a=Math.random()*6.28,q=1+Math.random()*3,X=p.x+Math.cos(a)*q,Z=p.z+Math.sin(a)*q;who='farmer';const ok=clear(p.x,p.z,X,Z);who=null;if(ok){F.path=[[X,Z]];break}}}}
+   else if(!busy&&!(FS&&F===ME)&&!F.path&&(F.wait-=dt)<0){const w=chore();if(w)start(w);else{F.wait=2+Math.random()*3;for(let k=0;k<8;k++){const a=Math.random()*6.28,q=1+Math.random()*3,X=p.x+Math.cos(a)*q,Z=p.z+Math.sin(a)*q;who='farmer';const ok=clear(p.x,p.z,X,Z);who=null;if(ok){F.path=[[X,Z]];break}}}}
   }}
- if(!F.ride&&!F.mount)p.y=air+(walk?Math.abs(Math.sin(F.ph))*.04:0);
+ if(!F.ride&&!F.mount&&!F.boat)p.y=air+(walk?Math.abs(Math.sin(F.ph))*.04:0);
  const k=Math.min(1,dt*12),L=(o,z)=>o.rotation.z+=(z-o.rotation.z)*k,a=F.act,t=a?1-a.t/a.T:0,sw=Math.sin(F.ph);
  let aL=walk?-sw*.7*walk:Math.sin(now*1.6)*.05,aR=walk?sw*.7*walk:-Math.sin(now*1.6)*.05,eL=walk?.7:.12,eR=eL,lean=walk>1?-.12:0,nod=Math.sin(now*1.1)*.04;
  if(F.mount){aL=aR=.8;eL=eR=.6;lean=0}else if(F.ride){aL=.85;aR=.85;eL=eR=.55;lean=0}else if(air){aL=aR=1.6}
- else if(FS?.here){const q=FS.st==='cast'&&FS.t<.3?1:FS.st==='pull'?.55:0;aR=1.05+q;eR=.45;aL=.75+q*.6;eL=.7;lean=FS.st==='pull'?.16:-.03}
+ else if(FS?.here&&F===ME){const q=FS.st==='cast'&&FS.t<.3?1:FS.st==='pull'?.55:0;aR=1.05+q;eR=.45;aL=.75+q*.6;eL=.7;lean=FS.st==='pull'?.16:-.03}
+ else if(F.boat){aL=.55;aR=.55;eL=eR=.7;lean=0}
  else if(a){const c=Math.sin(t*Math.PI*(a.T>1?6:3));if(a.k==='hoe'||a.k==='build'){aL=aR=1.5+c*.85;eL=eR=.35;lean=-.12-c*.1}else if(a.k==='can'){aR=1.05+c*.1;eR=.5;aL=.3;lean=-.1}else if(a.k==='pet'){aR=1.2+c*.25;eR=.3;aL=.2;lean=-.14;nod=-.15}else{aL=1+c*.3;aR=1-c*.3;eL=eR=.4;lean=-.22;nod=-.2}}
  L(b.flL,aL);L(b.flR,aR);L(b.flkL,eL);L(b.flkR,eR);
- for(const [q,f] of[['L',0],['R',Math.PI]]){const h=F.ph+f;b['bl'+q].rotation.x=F.mount?(q==='L'?-.75:.75):0;L(b['bl'+q],F.mount?.35:F.ride?1.45:walk?Math.sin(h)*.62*walk*.8:air?.5:0);L(b['blk'+q],F.mount?-.55:F.ride?-1.35:walk?-Math.max(0,Math.cos(h))*1.1:air?-.7:0)}
- L(b.body,lean);L(b.neck,nod);b.neck.rotation.y=F.ride||a?0:Math.sin(now*.5)*.3;if(!a&&!F.cur&&!FS?.here)hold('')}
+ for(const [q,f] of[['L',0],['R',Math.PI]]){const h=F.ph+f;b['bl'+q].rotation.x=F.mount?(q==='L'?-.75:.75):0;L(b['bl'+q],F.mount?.35:F.ride||F.boat?1.45:walk?Math.sin(h)*.62*walk*.8:air?.5:0);L(b['blk'+q],F.mount?-.55:F.ride||F.boat?-1.35:walk?-Math.max(0,Math.cos(h))*1.1:air?-.7:0)}
+ L(b.body,lean);L(b.neck,nod);b.neck.rotation.y=F.ride||a?0:Math.sin(now*.5)*.3;if(!a&&!F.cur&&!(FS?.here&&F===ME))hold('')}
 function moveAnimals(dt){for(const h of herd){const p=h.g.position,t=h.a.t,b=h.g.userData.b;who=t;const mv=SP[t].mv;let walk=0,air=0;const chosen=flock.has(h);
  if(F.mount===h)walk=rideStep(h,dt);
  else if(h.leap){const l=h.leap,d=Math.hypot(l.X-l.x,l.Z-l.z);l.t=Math.min(1,l.t+dt/Math.max(.7,d/6));p.x=l.x+(l.X-l.x)*l.t;p.z=l.z+(l.Z-l.z)*l.t;air=Math.sin(l.t*Math.PI)*(1+d*.08);turn(h,l.X-l.x,l.Z-l.z,dt,12);if(l.t>=1){h.leap=null;h.wait=5;burst(p.x,.1,p.z,['#e9d7b0','#fff'],8,2)}h.a.x=+p.x.toFixed(2);h.a.z=+p.z.toFixed(2)}
@@ -1122,13 +1184,13 @@ function moveAnimals(dt){for(const h of herd){const p=h.g.position,t=h.a.t,b=h.g
  L(b.neck,graze?-mv[2]*low-peck:Math.sin(now*1.3+id)*.05+(walk?Math.sin(h.ph*2)*.05:0)+(chosen?.12:0));L(b.head,graze?-mv[3]+Math.sin(now*6)*.05:Math.sin(now*.9+id)*.07);
  b.neck.rotation.y=graze?0:Math.sin(now*.6+id*2)*.22;if(t==='peacock'){const q=Math.max(.16,Math.min(1,.5+Math.sin(now*.35+id)*1.6));b.tail.scale.set(1,.55+.45*q,q);b.tail.rotation.z=(1-q)*.95}else b.tail.rotation.x=Math.sin(now*(t==='dog'?11:2.3)+id)*(ch?.08:t==='dog'?.5:.3);b.body.position.y=walk?Math.abs(Math.sin(h.ph))*.025:Math.sin(now*1.8+id)*.006;b.body.scale.y=1+Math.sin(now*1.8+id)*.008;
  h.hop=Math.max(0,h.hop-dt*2);p.y=Math.abs(Math.sin(h.hop*6.28))*.35+air-h.lk*(SP[t].joints.fl[2]*h.g.scale.x*(mv[4]?.55:.5));if(t==='duck'&&at(Math.floor(p.x),Math.floor(p.z))?.t==='water')p.y+=Math.sin(now*2+id)*.012-.17;
- const r=gift(h.a);h.b.visible=r;if(r){const s=.8+Math.sin(now*3+id)*.04;h.b.scale.set(s,s,1);h.b.position.set(p.x,(SP[t].H*(kid(h.a)?.6:1))+p.y+Math.sin(now*2.4+id)*.05,p.z)}
+ const r=gift(h.a)&&!S.nb;h.b.visible=r;if(r){const s=.8+Math.sin(now*3+id)*.04;h.b.scale.set(s,s,1);h.b.position.set(p.x,(SP[t].H*(kid(h.a)?.6:1))+p.y+Math.sin(now*2.4+id)*.05,p.z)}
 }}
 
 /* ================= Camera and touch ================= */
-let tx=8.7,tz=8.6,D=innerWidth<innerHeight?42:33,now=0;
+let sailing=0,tx=8.7,tz=8.6,D=innerWidth<innerHeight?42:33,now=0;
 const AZ=Math.PI/4,EL=.72,ray=new T3.Raycaster,plane=new T3.Plane(new Vector3(0,1,0),0);
-function setCam(){const m=Math.max(bounds[1]-bounds[0],bounds[3]-bounds[2]);D=Math.max(12,Math.min(D,48+m*.7));tx=Math.max(bounds[0]-3,Math.min(bounds[1]+3,tx));tz=Math.max(bounds[2]-(S.map?8:3),Math.min(bounds[3]+3,tz));
+function setCam(){const m=Math.max(bounds[1]-bounds[0],bounds[3]-bounds[2]);D=Math.max(12,Math.min(D,48+m*.7));tx=Math.max(bounds[0]-(sailing?22:3),Math.min(bounds[1]+(sailing?22:3),tx));tz=Math.max(bounds[2]-(sailing?26:S.map?8:3),Math.min(bounds[3]+3,tz));
  cam.position.set(tx+Math.cos(AZ)*Math.cos(EL)*D,Math.sin(EL)*D,tz+Math.sin(AZ)*Math.cos(EL)*D);cam.lookAt(tx,0,tz);cam.updateMatrixWorld();sc.fog.near=D*1.15;sc.fog.far=D*2.3;
  const X=Math.round(tx),Z=Math.round(tz),s=Math.min(60,D*.72);sun.target.position.set(X,0,Z);sun.position.set(X+18,34,Z+3);const q=sun.shadow.camera;if(Math.abs(q.right-s)>.5){q.left=q.bottom=-s;q.right=q.top=s;q.near=1;q.far=110;q.updateProjectionMatrix()}}
 const ndc=(x,y)=>({x:x/innerWidth*2-1,y:1-y/innerHeight*2});
@@ -1141,6 +1203,7 @@ function pick(x,y){const u=innerHeight/(2*Math.tan(cam.fov*Math.PI/360)*D);let b
  for(const h of herd){const [a,b]=scr(h.g.position.x,SP[h.a.t].H*.4,h.g.position.z),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best={h}}if(h.b.visible){const [e,f]=scr(h.b.position.x,h.b.position.y,h.b.position.z),k=Math.hypot(e-x,f-y);if(k<u*.45&&k<bd){bd=k;best={h}}}}
  {const q=F.g.position,[a,b]=scr(q.x,q.y+.8,q.z),d=Math.hypot(a-x,b-y);if(d<bd*.9)return{f:1}}
  for(const k of kids){const q=k.g.position,[a,b]=scr(q.x,q.y+.5,q.z),d=Math.hypot(a-x,b-y);if(d<bd*.8){bd=d;best={kid:k}}}
+ for(const k of crew){const q=k.g.position,[a,b]=scr(q.x,q.y+.8,q.z),d=Math.hypot(a-x,b-y);if(d<bd*.85){bd=d;best={crew:k}}}
  for(const v of vis)for(const k of v.L){const q=k.g.position,[a,b]=scr(q.x,q.y+.6,q.z),d=Math.hypot(a-x,b-y);if(d<bd*.8){bd=d;best={vis:{p:k}}}}
  if(best)return best;ray.setFromCamera(ndc(x,y),cam);const r=hit();
  bd=u*.7;for(const i of S.items)if(C[i.t]?.k==='tree'){const [a,b]=scr(i.x+.5,1.2,i.z+.5),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best={i}}}
@@ -1150,13 +1213,14 @@ function signAt(x,y){const u=innerHeight/(2*Math.tan(cam.fov*Math.PI/360)*D);let
 function tap(x,y){const p=gp(x,y),[a,b]=cellOf(p);
  if(tool==='hand'&&!place&&FS?.st==='bite'){const [u,v]=scr(FS.X,.3,FS.Z);if(waterSpot(p,a,b)||Math.hypot(u-x,v-y)<90)return pull()}
  {const k=signAt(x,y);if(k&&!owned(a,b)){sfx('pop');return buyLand(k)}}
+ if(tool==='hand'&&!place&&F.boat){if(p.z<-9.4)return sailTo(p.x,p.z);if(!owned(a,b)||pick(x,y).f)return;if(FS)return endFish();return toShore()}
  if(place)return apply(a,b,true);
  if(tool==='learn'){const k=pick(x,y),t=Math.hypot(tractor.position.x-p.x,tractor.position.z-p.z)<1.3,id=k.f?'farmer':k.h?k.h.a.t:t?'tractor':infoOf(top(x,y,a,b));return id?learn(id):(sfx('pop'),float('?',a+.5,.6,b+.5))}
  if(tool==='move')return doMove(x,y,a,b);
  if(tool==='tractor')return apply(a,b,true);
  if(tool==='hand'&&T.on==='drive'){const k=pick(x,y);if(k.h&&gift(k.h.a))return collect(k.h,1);if(!ready(at(a,b)))return owned(a,b)?driveTo(a,b):apply(a,b,true)}
  if(tool==='hand'&&F.mount){const k=pick(x,y);if(k.h===F.mount||k.f)return rideOff();if(k.h&&gift(k.h.a))return collect(k.h,1);if(!ready(at(a,b)))return owned(a,b)?rideTo(a,b):apply(a,b,true)}
- if(tool==='hand'){const k=pick(x,y);if((!k.h&&sel)||tsel){sel=null;tsel=0;hint()}if(S.wi&&wiK&&(k.kid===wiK||k.vis?.p===wiK||wiG.visible&&(([u,v])=>Math.hypot(u-x,v-y)<34)(scr(wiG.position.x,wiG.position.y,wiG.position.z))))return wishDlg();if(k.kid)return hiKid(k.kid);if(k.vis)return hiVis(k.vis);if(k.f)return farmerCard();if(k.h)return collect(k.h);{const w=waterSpot(p,a,b);if(w)return startFish(w)}if(!working()&&nearTractor(x,y)){sel=null;tsel=1;sfx('motor');return hint()}if(k.i&&!ready(at(a,b)))return apply(k.i.x,k.i.z,true)}
+ if(tool==='hand'){const k=pick(x,y);if((!k.h&&sel)||tsel){sel=null;tsel=0;hint()}if(S.wi&&wiK&&(k.kid===wiK||k.vis?.p===wiK||wiG.visible&&(([u,v])=>Math.hypot(u-x,v-y)<34)(scr(wiG.position.x,wiG.position.y,wiG.position.z))))return wishDlg();if(k.crew)return hiCrew(k.crew);if(k.kid)return hiKid(k.kid);if(k.vis)return hiVis(k.vis);if(k.f)return farmerCard();if(k.h)return collect(k.h);{const w=waterSpot(p,a,b);if(w)return startFish(w)}if(!working()&&nearTractor(x,y)){sel=null;tsel=1;sfx('motor');return hint()}if(k.i&&!ready(at(a,b)))return apply(k.i.x,k.i.z,true)}
  apply(a,b,true)}
 cv.addEventListener('pointerdown',e=>{audio();try{cv.setPointerCapture(e.pointerId)}catch(_){ }pt.set(e.pointerId,[e.clientX,e.clientY]);
  if(pt.size===2){const [a,b]=[...pt.values()];area=line=null;hint();pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),D};mode='pinch';anchor=gp((a[0]+b[0])/2,(a[1]+b[1])/2);return}
@@ -1223,7 +1287,7 @@ function remove(L,A=[]){if(!L.length&&!A.length)return;if(L.length>7)snap(1);con
 function wipe(L){if(L.length<12)return remove(L);dlg(`<h2>למחוק ${L.length} דברים?</h2><p>אם זו טעות, הכפתור "לבטל" יחזיר אותם.</p><div class="row c"><button class="big g" data-x>לא, להשאיר</button><button class="big r" id="wy">כן, למחוק</button></div>`,1);$('wy').onclick=()=>{close();remove(L)}}
 function undo(){const u=undos.pop();if(!u)return;let miss=0;
  if(u.L){for(const i of u.L){if(free(i.t,i.x,i.z,null,i.r,i.s)){S.items.push(i);index();popT.set(i,now)}else{miss++;u.c-=back2(i)}}S.animals.push(...u.A);S.coins=Math.max(0,S.coins-u.c);keepUndo()}
- else if(u.add){const set=new Set(u.add);S.items=S.items.filter(i=>!set.has(i));S.coins+=u.c}
+ else if(u.add){if(u.addA){const q=new Set(u.addA);S.animals=S.animals.filter(a=>!q.has(a));doAnimals()}const set=new Set(u.add);S.items=S.items.filter(i=>!set.has(i));S.coins+=u.c}
  else if(u.mv){const M=u.mv.filter(([i])=>S.items.includes(i)),t=new Set(M.map(q=>q[0]));for(const [i,o] of M){const n={...i,...o};let ok=true;foot(n,(x,z)=>{const q=at(x,z);if(q&&!t.has(q)&&!C[i.t]?.over)ok=false});if(ok){Object.assign(i,o);popT.set(i,now)}else miss++}if(!miss)S.coins+=u.c||0}
  index();doBuild();doCust();if(u.A?.length)doAnimals();if(!working()&&!T.on&&(garage()||blocked()))parkNow();sfx('pop');done();if(miss)toast('eraser','חלק מהמקומות כבר תפוסים, אז לא הכול חזר');else toast('arrows',u.L?(u.L.length+u.A.length===1?'חזר למקום!':u.L.length+u.A.length+' דברים חזרו למקום!'):'הפעולה האחרונה בוטלה')}
 /* older copies of each farm in this browser: when it opens, every ten minutes, and before a big removal */
@@ -1254,11 +1318,12 @@ $('dock').onclick=e=>{const b=e.target.closest('.t');if(!b)return;audio();sfx('p
 $('coinI').src=TH.coin;
 function setPlace(id){place=id;prot=0;moving=null;flock.clear();tool='hand';ui()}
 let trayK='';
-function hint(){const h=$('hint'),B=(id,t,c='g')=>`<button class="big ${c}" id="${id}">${t}</button>`,on=(id,f)=>{const e=$(id);if(e)e.onclick=f};h.hidden=!(place||/move|erase|learn/.test(tool)||(tool==='hand'&&(F.mount||sel||tsel||T.on==='drive'||FS)));if(tool!=='hand'||place)endFishQuiet();if(tool!=='hand'){sel=null;tsel=0;if(T.on==='drive')leaveTractor()}
+function hint(){const h=$('hint'),B=(id,t,c='g')=>`<button class="big ${c}" id="${id}">${t}</button>`,on=(id,f)=>{const e=$(id);if(e)e.onclick=f};h.hidden=!(place||/move|erase|learn/.test(tool)||(tool==='hand'&&(F.mount||sel||tsel||T.on==='drive'||FS||F.boat)));if(tool!=='hand'||place)endFishQuiet();if(tool!=='hand'){sel=null;tsel=0;if(T.on==='drive')leaveTractor()}
  if(place)h.innerHTML=`<img src="${TH[place]}" width="44" height="44" alt=""><span>${/^(fence|hedge)$/.test(place)?(pen?'גוררים מלבן, ונבנה מתחם סגור עם שער':'נוגעים, או גוררים קו ישר'):place==='gate'?'נוגעים בגדר קיימת כדי לפתוח בה שער':'נוגעים איפה ששמים: '+C[place].n}</span>${/^(fence|hedge)$/.test(place)?B('pen',pen?'קו ישר':'מתחם סגור',''):''}${pen&&/^(fence|hedge)$/.test(place)?B('turn','השער: '+SIDE[prot],'y'):fixed(place)?'':B('turn','לסובב','y')}${B('stop','סיום')}`;
  else if(tool==='hand'&&F.mount)h.innerHTML=`<img src="${TH[F.mount.a.t]}" width="46" height="46" alt=""><span>רוכבים! נוגעים לאן, או משתמשים בחצים</span>${B('offB','לרדת','y')}`;
  else if(tool==='hand'&&T.on==='drive')h.innerHTML=`<img src="${TH.tractor}" width="46" height="46" alt=""><span>נוהגים! נוגעים לאן, או משתמשים בחצים</span>${B('parkB','לחנות כאן','y')}${garage()?B('homeB','לחניה',''):''}`;
  else if(tool==='hand'&&FS)h.innerHTML=fishBar(B);
+ else if(tool==='hand'&&F.boat)h.innerHTML=boatBar(B);
  else if(tool==='hand'&&sel)h.innerHTML=selBar();
  else if(tool==='hand'&&tsel)h.innerHTML=`<img src="${TH.tractor}" width="46" height="46" alt=""><span>הטרקטור</span>${B('drvB','לנהוג','')}${away()?B('homeB','לחזור לחניה','y'):''}${B('stop','×')}`;
  else if(tool==='learn')h.innerHTML=`<span>נוגעים בחיה או בצמח ומגלים</span>${B('alb','האלבום','y')}${B('mth','חשבון','')}${B('wrd','אותיות','')}`;
@@ -1267,9 +1332,9 @@ function hint(){const h=$('hint'),B=(id,t,c='g')=>`<button class="big ${c}" id="
   h.innerHTML=i?`<span>${i.t==='gate'?'נוגעים במקום בגדר, והשער יעבור לשם':'נוגעים במקום חדש, או:'}</span>${fixed(i.t)?'':B('turn','לסובב','y')}${big?B('grow',`להגדיל <span class="pr" style="margin:0"><img src="${TH.coin}" alt="">${growCost(i)}</span>`,''):''}${c?.col?B('tint','צבע אחר','y'):''}${B('del','למחוק'+(b?' (+'+b+')':''),'r')}${B('stop','ביטול')}`
    :flock.size?`<span>${one?'חיה אחת נבחרה':flock.size+' חיות נבחרו'}. נוגעים לאן ללכת, או בוחרים עוד</span>${one?B('sellA','למכור (+'+sellP([...flock][0].a)+')','r'):''}${B('stop','ביטול')}`
    :`<span>נוגעים בחיה, בבית או בקישוט כדי להזיז, לסובב או להגדיל</span>${undos.length?B('undo','להחזיר','y'):''}`}
- on('alb',album);on('mth',mathPlay);on('wrd',wordPlay);on('pen',()=>{pen=pen?0:1;sfx('pop');hint()});on('pullB',pull);on('falB',fishAlbum);on('fendB',endFish);on('offB',rideOff);on('drvB',startDrive);on('parkB',()=>{leaveTractor();ui()});on('homeB',()=>{tsel=0;goHome();ui()});on('rideB',()=>rideOn(sel));on('nameB',rename);on('sellB',()=>sellAsk(sel.a));on('leadB',()=>{const h=sel;tool='move';sel=null;flock.clear();flock.add(h);h.to=h.path=h.eat=null;ui()});on('stop',()=>{sel=null;tsel=0;if(place)return setPlace(null);moving=null;flock.clear();hint()});on('turn',rotate);on('grow',grow);on('undo',undo);on('del',()=>remove([moving]));on('sellA',()=>remove([],[[...flock][0].a]));on('tint',()=>{moving.c=((moving.c||0)+1)%5;popT.set(moving,now);doBuild();sfx('pop');done()})}
+ on('alb',album);on('mth',mathPlay);on('wrd',wordPlay);on('pen',()=>{pen=pen?0:1;sfx('pop');hint()});on('pullB',pull);on('bfB',boatFish);on('bshB',toShore);on('falB',fishAlbum);on('fendB',endFish);on('offB',rideOff);on('drvB',startDrive);on('parkB',()=>{leaveTractor();ui()});on('homeB',()=>{tsel=0;goHome();ui()});on('rideB',()=>rideOn(sel));on('nameB',rename);on('sellB',()=>sellAsk(sel.a));on('leadB',()=>{const h=sel;tool='move';sel=null;flock.clear();flock.add(h);h.to=h.path=h.eat=null;ui()});on('stop',()=>{sel=null;tsel=0;if(place)return setPlace(null);moving=null;flock.clear();hint()});on('turn',rotate);on('grow',grow);on('undo',undo);on('del',()=>remove([moving]));on('sellA',()=>remove([],[[...flock][0].a]));on('tint',()=>{moving.c=((moving.c||0)+1)%5;popT.set(moving,now);doBuild();sfx('pop');done()})}
 function ui(){
- $('coins').textContent=S.sb?'∞':S.coins.toLocaleString('he-IL');$('sbx').hidden=!S.sb;$('undoB').hidden=!undos.length;$('giftB').hidden=!giftDue();{const w=S.wi,e=$('wishB');e.hidden=!w;if(w&&e.dataset.w!==w.id+w.n+w.who){e.dataset.w=w.id+w.n+w.who;e.innerHTML=`<img src="${TH[w.id]}" alt="">משאלה`;e.setAttribute('aria-label','משאלה של '+w.who)}}document.body.classList.toggle('sb',!!S.sb);const l=level();$('lv').textContent=l;$('xp').style.width=(S.xp-LX(l))/(LX(l+1)-LX(l))*100+'%';
+ $('coins').textContent=S.sb?'∞':S.coins.toLocaleString('he-IL');$('sbx').hidden=!S.sb;$('bubs').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.700 0 8 2.700 8 6.300s-3.300 6.300-8 6.300L8.500 20v-4C5.800 15 4 12.900 4 10.300 4 6.700 7.300 4 12 4z"/>${S.nb?'<path d="M4 3l16 18" stroke="#d33a2c"/>':'<path d="M9 10.300h.01M12 10.300h.01M15 10.300h.01"/>'}</svg>`;$('bubs').setAttribute('aria-pressed',!S.nb);$('undoB').hidden=!undos.length;$('giftB').hidden=!giftDue();{const w=S.wi,e=$('wishB');e.hidden=!w;if(w&&e.dataset.w!==w.id+w.n+w.who){e.dataset.w=w.id+w.n+w.who;e.innerHTML=`<img src="${TH[w.id]}" alt="">משאלה`;e.setAttribute('aria-label','משאלה של '+w.who)}}document.body.classList.toggle('sb',!!S.sb);const l=level();$('lv').textContent=l;$('xp').style.width=(S.xp-LX(l))/(LX(l+1)-LX(l))*100+'%';
  document.querySelector('[data-t=learn]').hidden=!S.learn;$('learn').classList.toggle('lit',!!S.learn);
  document.querySelectorAll('.t').forEach(b=>{const on=!place&&b.dataset.t===tool;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  const g=GOALS[S.q],qs=quest();$('goal').innerHTML=g?`${g[2]} <b>${S.qn}/${g[1]}</b>`:`${QT[qs.k]}${qs.id?` <img src="${pic1(qs.id)}" alt="${GN[qs.id]}" width="30" height="30" style="vertical-align:middle"> ${GN[qs.id]}`:''} <b>${qs.h}/${qs.n}</b>`;$('stockN').textContent=stock();$('store').classList.toggle('dot',!!S.ord?.some(canFill)||cooked()>0);
@@ -1285,7 +1350,7 @@ function close(){const oc=onClose;onClose=null;hush();clearInterval(mtick);$('ov
 $('ov').onclick=e=>{if(e.target===$('ov')||e.target.closest('[data-x]'))close()};
 let tab='animal';
 function shop(){const l=level(),TT=[['animal','חיות'],['build','בתים ומבנים'],['yard','גדרות, אוכל ומים'],['tree','עצים'],['play','גן שעשועים'],['snack','דוכני אוכל'],['decor','קישוטים'],['sea','חוף ים']];
- dlg(`<div class="tabs">${TT.map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}<button class="x" data-x aria-label="סגירה">×</button></div>${tab==='animal'?`<div class="row" style="margin-bottom:12px"><button class="big y" id="herdB">החיות שלי (${S.animals.length}): לידות ומכירה</button></div>`:/play|snack|yard/.test(tab)?`<div class="row" style="margin-bottom:12px"><button class="big y" id="gstB">כמה אורחים באים? מטיילים ${visMax()}, ילדים ${kidsMax(plays().length)}</button></div>`:''}<div class="cards">${CAT.filter(c=>c.k===tab).map(c=>{const no=V(c.id,'lvl')>l,p=V(c.id,'cost');return`<button class="card" data-buy="${c.id}" ${no||p>S.coins?'disabled':''}><img src="${TH[c.id]}" alt="">${c.n}<br><span class="pr">${no?'שלב '+V(c.id,'lvl'):`<img src="${TH.coin}" alt="">${p}`}</span></button>`}).join('')}</div>`);if($('gstB'))$('gstB').onclick=()=>{sfx('pop');visDlg()};if($('herdB'))$('herdB').onclick=()=>{sfx('pop');myHerd()}}
+ dlg(`<div class="tabs">${TT.map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}<button class="x" data-x aria-label="סגירה">×</button></div>${tab==='animal'?`<div class="row" style="margin-bottom:12px"><button class="big y" id="herdB">החיות שלי (${S.animals.length}): לידות ומכירה</button><button class="big y" id="crwB">עוזרים: ${crew.length||'אין'}</button></div>`:/play|snack|yard/.test(tab)?`<div class="row" style="margin-bottom:12px"><button class="big y" id="gstB">כמה אורחים באים? מטיילים ${visMax()}, ילדים ${kidsMax(plays().length)}</button></div>`:''}<div class="cards">${CAT.filter(c=>c.k===tab).map(c=>{const no=V(c.id,'lvl')>l,p=V(c.id,'cost');return`<button class="card" data-buy="${c.id}" ${no||p>S.coins?'disabled':''}><img src="${TH[c.id]}" alt="">${c.n}<br><span class="pr">${no?'שלב '+V(c.id,'lvl'):`<img src="${TH.coin}" alt="">${p}`}</span></button>`}).join('')}</div>`);if($('crwB'))$('crwB').onclick=()=>{sfx('pop');crewDlg()};if($('gstB'))$('gstB').onclick=()=>{sfx('pop');visDlg()};if($('herdB'))$('herdB').onclick=()=>{sfx('pop');myHerd()}}
 $('box').addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),b=e.target.closest('[data-buy]');if(t){tab=t.dataset.tab;sfx('pop');shop()}
  if(b){const id=b.dataset.buy;close();if(C[id].k!=='animal'){setPlace(id);return}
   S.coins-=V(id,'cost');let x=Math.floor(tx),z=Math.floor(tz),ok=false;for(let r=0;r<40&&!ok;r++)for(let a=-r;a<=r&&!ok;a++)for(let c=-r;c<=r&&!ok;c++)if(Math.max(Math.abs(a),Math.abs(c))===r&&owned(x+a,z+c)&&!at(x+a,z+c)){x+=a;z+=c;ok=true}
@@ -1330,7 +1395,7 @@ function mathGame(q,cb,title){const o=new Set([q.a]);while(o.size<4){const v=q.a
  choices([...o].sort((a,b)=>a-b).map(v=>[v,v]),q.a,()=>{if(!$('ov').hidden)cb()});if($('sayq'))$('sayq').onclick=()=>say(q.t);if($('lvb'))$('lvb').onclick=()=>{S.lv=S.lv===2?1:2;done();mathPlay()}}
 const mathPlay=()=>mathGame(freeMath(),()=>{S.coins+=5;gain(1);done();if(!$('ov').hidden)mathPlay()});
 /* letters and words, in Hebrew or English */
-const EN={carrot:'Carrot',berry:'Strawberry',corn:'Corn',pumpkin:'Pumpkin',apple:'Apple',orange:'Orange',lemon:'Lemon',cherry:'Cherry',chicken:'Chicken',sheep:'Sheep',cow:'Cow',horse:'Horse',dog:'Dog',cat:'Cat',duck:'Duck',donkey:'Donkey',peacock:'Peacock',monkey:'Monkey',camel:'Camel',tractor:'Tractor',egg:'Egg',milk:'Milk',banana:'Banana',house:'House',cheese:'Cheese',soup:'Soup',farmer:'Farmer'};
+const EN={carrot:'Carrot',berry:'Strawberry',corn:'Corn',pumpkin:'Pumpkin',apple:'Apple',orange:'Orange',lemon:'Lemon',cherry:'Cherry',chicken:'Chicken',sheep:'Sheep',cow:'Cow',horse:'Horse',dog:'Dog',cat:'Cat',duck:'Duck',hamster:'Hamster',guinea:'Guinea pig',rabbit:'Rabbit',tortoise:'Tortoise',goat:'Goat',donkey:'Donkey',peacock:'Peacock',monkey:'Monkey',camel:'Camel',tractor:'Tractor',egg:'Egg',milk:'Milk',banana:'Banana',house:'House',cheese:'Cheese',soup:'Soup',farmer:'Farmer'};
 const HE=id=>id==='tractor'?'טרקטור':id==='farmer'?'חוואי':id==='soup'?'מרק':id==='pumpkin'?'דלעת':GN[id]||C[id].n;
 function wordPlay(){const L=Object.keys(EN),id=any(L),w=S.en?EN[id]:HE(id),first=S.lv!==2;let o,t;if(first){const f=w[0],P=[...new Set(L.map(i=>(S.en?EN[i]:HE(i))[0]))].filter(x=>x!==f).sort(()=>Math.random()-.5).slice(0,3);o=[f,...P];t=`באיזו אות מתחילה המילה ${S.en?`<bdi dir="ltr">${w}</bdi>`:w}?`}else{o=[w,...L.filter(i=>i!==id).sort(()=>Math.random()-.5).map(i=>S.en?EN[i]:HE(i)).filter(x=>x!==w).slice(0,3)];t='איזו מילה מתאימה לתמונה?'}
  dlg(`<div class="row"><h2 style="margin:0;font-size:22px">אותיות ומילים</h2>${lvBtn()}<button class="big g" id="enb">${S.en?'English':'עברית'}</button>${sayBtn()}<button class="x" data-x aria-label="סגירה">×</button></div><div style="text-align:center"><img src="${id==='farmer'&&S.fc?TH.farmer1:pic1(id)}" width="170" height="170" alt=""><p style="font-size:26px;font-weight:600;margin:4px 0 14px">${t}</p></div><div class="row c" id="opts"></div><p id="res" role="status" style="font-size:22px;font-weight:700;text-align:center;min-height:32px"></p>`);
@@ -1344,7 +1409,7 @@ const SKYN=[['auto','משתנה לבד'],['day','תמיד יום יפה'],['nigh
 function skyDlg(){const k=skyS(),B=(on,a,t)=>`<button class="big ${on?'':'g'}" ${a}>${t}</button>`;dlg(`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">מזג האוויר</h2><button class="x" data-x aria-label="סגירה">×</button></div><div class="row">${SKYN.map(([m,t])=>B(k.m===m,`data-k="${m}"`,t)).join('')}</div><h3 style="margin:18px 0 8px">עונה</h3><div class="row">${B(k.s==null,'data-s="-1"','מתחלפת לבד')}${SEAN.map((t,i)=>B(k.s===i,`data-s="${i}"`,t)).join('')}</div><p class="note" style="margin-top:14px">הגשם משקה את השדה וממלא את השוקת. בלילה הפנסים נדלקים.</p>`);
  $('box').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.sky={...k,m:b.dataset.k,u:0};sfx('pop');done();skyDlg()});$('box').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sky={...k,s:+b.dataset.s<0?null:+b.dataset.s};sfx('pop');done();skyDlg()})}
 $('sky').onclick=()=>{audio();skyDlg()};
-$('halt').onclick=()=>stopTractor();$('giftB').innerHTML=`<img src="${TH.giftbox}" alt="" class="shake">מתנה להיום`;$('giftB').onclick=()=>{audio();giftDlg()};$('wishB').onclick=()=>{audio();sfx('pop');wishDlg()};setInterval(()=>{if($('giftB').hidden===giftDue())ui()},3e4);$('undoB').onclick=()=>{audio();moving=null;undo()};
+$('halt').onclick=()=>stopTractor();$('giftB').innerHTML=`<img src="${TH.giftbox}" alt="" class="shake">מתנה להיום`;$('giftB').onclick=()=>{audio();giftDlg()};$('wishB').onclick=()=>{audio();sfx('pop');wishDlg()};setInterval(()=>{if($('giftB').hidden===giftDue())ui()},3e4);$('bubs').onclick=()=>{audio();S.nb=S.nb?0:1;sfx('pop');save();ui();toast('lens',S.nb?'הבועות מוסתרות. אפשר עדיין לאסוף בנגיעה בחיה':'הבועות חזרו')};$('undoB').onclick=()=>{audio();moving=null;undo()};
 $('sunny').onclick=()=>{const k=skyS();S.sky={...k,m:k.m==='auto'?'auto':'day',u:Date.now()+12e5};nightK=Math.min(nightK,.6);sfx('level');done()};
 function stickers(){const L=STK(),h=S.st||{};dlg(`<div class="row" style="margin-bottom:8px"><h2 style="margin:0">המדבקות שלי</h2><button class="x" data-x aria-label="סגירה">×</button></div><p>יש לנו ${L.filter(i=>h[i]).length} מתוך ${L.length}. כל משימה שמסיימים נותנת מדבקה.</p><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${L.map((i,k)=>`<div class="stk" style="--c:${['#ffd23c','#ff97bf','#8fd6f5','#a8e07a','#c9a8ff'][k%5]};${h[i]?'':'--c:#e9e4da'}"><img src="${TH[i]}" alt="" style="${h[i]?'':'filter:brightness(0);opacity:.13'}">${h[i]>1?`<b dir="ltr">×${h[i]}</b>`:''}</div>`).join('')}</div>`)}
 $('goal').onclick=()=>stickers();$('store').onclick=()=>{audio();sfx('pop');market('store')};$('barnI').src=TH.barn;
@@ -1353,15 +1418,15 @@ const custG=new T3.Group;sc.add(custG);let cust=[],stallB,kitB;
 function doCust(){custG.clear();cust=[];const i=S.items.find(i=>i.t==='stall');orders();stallB=stallB||bubble('coin');kitB=kitB||bubble('pie');custG.add(stallB,kitB);if(!i)return;const [w,h]=dims(i),a=(i.r||0)*1.5708,X=i.x+w/2,Z=i.z+h/2,k=SIZES[i.s||0];
  S.ord.forEach((o,q)=>{const g=makeAnimal('farmer',CUST[o.c][1]),u=(q-1)*.78,v=.5*k+.75;g.position.set(X+Math.cos(a)*u+Math.sin(a)*v,0,Z-Math.sin(a)*u+Math.cos(a)*v);g.rotation.y=a+1.5708+(q-1)*.25;g.scale.multiplyScalar(CUST[o.c][1]===4?.95:.78);custG.add(g);cust.push(g);const w=Object.keys(o.w).find(g=>have(g)<o.w[g])||Object.keys(o.w)[0],e=bubble(one1(w));e.scale.set(.82,.82,1);e.position.set(g.position.x,CUST[o.c][1]===4?2.1:1.85,g.position.z);custG.add(e)})}
 const hungryG=new T3.Group;sc.add(hungryG);let hungryK='';
-function moveHungry(){const L=S.items.filter(i=>/^(trough|drink)$/.test(i.t)&&!(i.n>0)&&i!==moving).slice(0,30),k=L.map(i=>[i.x,i.z,i.fd].join()).join('|');if(k!==hungryK){hungryK=k;hungryG.clear();for(const i of L){const e=bubble(i.t==='drink'?'can':i.fd||'f_hay');e.position.set(i.x+.5,1.35,i.z+.5);hungryG.add(e)}}const q=.85+Math.sin(now*4)*.08;hungryG.children.forEach(e=>e.scale.set(q,q,1))}
-function moveCust(){cust.forEach((g,q)=>{const b=g.userData.b,t=now+q*1.7;g.position.y=Math.max(0,Math.sin(t*2.2)-.93)*1.2;b.flL.rotation.z=Math.sin(t*1.4)*.1+.1;b.flR.rotation.z=Math.sin(t*.6)>.7?2.4+Math.sin(t*9)*.3:.1;b.neck.rotation.y=Math.sin(t*.7)*.35});
- const s=S.items.find(i=>i.t==='stall'),k=S.items.find(i=>i.t==='bakery'),y=Math.sin(now*2.4)*.05,put=(b,i,h,on)=>{b.visible=!!i&&on;if(b.visible){const [w,d]=dims(i);b.position.set(i.x+w/2,h*SIZES[i.s||0]+y,i.z+d/2);b.scale.set(.95,.95,1)}};put(stallB,s,2.9,S.ord.some(canFill));put(kitB,k,2.9,cooked()>0);
+function moveHungry(){hungryG.visible=!S.nb;if(S.nb)return;const L=S.items.filter(i=>/^(trough|drink)$/.test(i.t)&&!(i.n>0)&&i!==moving).slice(0,30),k=L.map(i=>[i.x,i.z,i.fd].join()).join('|');if(k!==hungryK){hungryK=k;hungryG.clear();for(const i of L){const e=bubble(i.t==='drink'?'can':i.fd||'f_hay');e.position.set(i.x+.5,1.35,i.z+.5);hungryG.add(e)}}const q=.85+Math.sin(now*4)*.08;hungryG.children.forEach(e=>e.scale.set(q,q,1))}
+function moveCust(){for(const o of custG.children)if(o.isSprite&&o!==stallB&&o!==kitB)o.visible=!S.nb;cust.forEach((g,q)=>{const b=g.userData.b,t=now+q*1.7;g.position.y=Math.max(0,Math.sin(t*2.2)-.93)*1.2;b.flL.rotation.z=Math.sin(t*1.4)*.1+.1;b.flR.rotation.z=Math.sin(t*.6)>.7?2.4+Math.sin(t*9)*.3:.1;b.neck.rotation.y=Math.sin(t*.7)*.35});
+ const s=S.items.find(i=>i.t==='stall'),k=S.items.find(i=>i.t==='bakery'),y=Math.sin(now*2.4)*.05,put=(b,i,h,on)=>{b.visible=!!i&&on&&!S.nb;if(b.visible){const [w,d]=dims(i);b.position.set(i.x+w/2,h*SIZES[i.s||0]+y,i.z+d/2);b.scale.set(.95,.95,1)}};put(stallB,s,2.9,S.ord.some(canFill));put(kitB,k,2.9,cooked()>0);
  if(k&&S.cook?.length&&!cooked()&&Math.random()<.06){const [w,d]=dims(k);burst(k.x+w/2-.4,2.3,k.z+d/2-.3,['#fff','#eee'],1,.4,-1,1.3,.12)}}
 /* ================= Children: a few come by day to play on the playground things, and go home at night or in the rain ================= */
-const KS=.62,KY=.54*KS,SLOT={swing:2,seesaw:2,spinner:2},KNAME=['נועם','אורי','מיקה','תום','עלמה','רוני','גיל','שחר','ליה','איתן'];
+const KS=.62,KY=.54*KS,SLOT={petsign:3,swing:2,seesaw:2,spinner:2},KNAME=['נועם','אורי','מיקה','תום','עלמה','רוני','גיל','שחר','ליה','איתן'];
 let kids=[],kidT=0;const kidG=new T3.Group;sc.add(kidG);
 const plays=()=>S.items.filter(i=>C[i.t]?.k==='play'),kidsMax=n=>n?Math.min(S.km??8,n+1):0;
-function dropKids(){kids=[];kidG.clear()}
+function dropKids(){for(const k of kids)if(k.h)k.h.pal=0;kids=[];kidG.clear()}
 /* where a child is on a thing, in the thing's own measures. sit: y is the seat */
 const lerp=(a,b,u)=>a+(b-a)*u,down=(t,lx,px,h,sx,ex,eh,z,dz)=>{const q=t%6.5/6.5;if(q<.28){const u=q/.28;return{x:lerp(lx,px,u),y:h*u,z,ry:0,walk:1,arm:1.5}}if(q<.4)return{x:lerp(px,sx,Math.min(1,(q-.28)/.07)),y:h+(q>.35?.05:0),z,ry:0,sit:q>.35,arm:.3};if(q<.58){const u=((q-.4)/.18)**1.4;return{x:lerp(sx,ex,u),y:lerp(h,eh,u)+.05,z,ry:0,sit:1,rz:.25,arm:2.5}}const u=(q-.58)/.42;return{x:lerp(ex+.2,lx,u),y:0,z:z+Math.sin(Math.min(1,u*1.15)*3.1416)**.5*dz,ry:3.1416,walk:1,arm:0}};
 function kidPose(i,s,t){switch(i.t){
@@ -1376,11 +1441,11 @@ function kidPose(i,s,t){switch(i.t){
  case'treeh':return t<1.6?{x:2.5,y:1.45*t/1.6,z:2.42,ry:1.571,walk:1,arm:1.8}:{x:2,y:1.5,z:2.15,ry:-1.1+Math.sin(now*.6)*.4,arm:.2,wave:1}}return{x:0,y:0,z:0,ry:0,arm:0}}
 function kidPlace(k,o){const i=k.i,[w,h]=dims(i),c=C[i.t],q=SIZES[i.s||0],a=(i.r||0)*1.5708,x=(o.x-c.w/2)*q,z=(o.z-c.h/2)*q;return[i.x+w/2+x*Math.cos(a)+z*Math.sin(a),o.y*q-(o.sit?KY:0),i.z+h/2-x*Math.sin(a)+z*Math.cos(a),o.ry+a]}
 /* the next thing to play on: free, not the last one, and best one where a friend is waiting */
-function nextPlay(k){const L=[];for(const i of plays()){const U=kids.filter(q=>q!==k&&q.i===i).map(q=>q.s),n=SLOT[i.t]||1;for(let s=0;s<n;s++)if(!U.includes(s)){const w=(i===k.old?.1:1)*(U.length?4:1);L.push([i,s,w]);break}}
+function nextPlay(k){const L=[];for(const i of plays()){const U=kids.filter(q=>q!==k&&q.i===i).map(q=>q.s),n=SLOT[i.t]||1;for(let s=0;s<n;s++)if(!U.includes(s)){const w=(i===k.old?.1:1)*(U.length?4:1)*(i.t==='petsign'?2:1);L.push([i,s,w]);break}}
  let t=Math.random()*L.reduce((a,b)=>a+b[2],0);for(const q of L)if((t-=q[2])<=0)return q;return L[0]}
 const rim=(x,z,i)=>{const [w,h]=dims(i);return Math.max(i.x-x,x-(i.x+w-1),0)+Math.max(i.z-z,z-(i.z+h-1),0)};
 function kidGo(k,fit){const p=k.g.position;who='kid';const w=route(p.x,p.z,fit,5000);who=null;k.to=null;k.path=w?w.slice(1):null;return!!w}
-function kidNext(k){const n=nextPlay(k);k.old=k.i;k.i=null;if(!n){k.st='rest';k.t=2;return}k.i=n[0];k.s=n[1];k.st='walk';kidGo(k,(x,z)=>rim(x,z,k.i)===1)}
+function kidNext(k){const n=nextPlay(k);k.old=k.i;k.i=null;if(!n){k.st='rest';k.t=2;return}k.i=n[0];k.s=n[1];if(k.i.t==='petsign'){k.st='petz';k.left=3;k.h=k.last=null;k.path=k.to=null;return}k.st='walk';kidGo(k,(x,z)=>rim(x,z,k.i)===1)}
 function rimCell(near){let q=null,bd=1e9;for(const n of land){const [a,b]=n.split(',').map(Number);for(let j=0;j<CH;j++)for(const [x,z,u,v] of[[a*CH,b*CH+j,-1,0],[a*CH+CH-1,b*CH+j,1,0],[a*CH+j,b*CH,0,-1],[a*CH+j,b*CH+CH-1,0,1]]){if(owned(x+u,z+v)||(S.map&&z+v<-8)||!pass(x,z))continue;const d=Math.hypot(x-near.x,z-near.z)+Math.random()*3;if(d<bd){bd=d;q=[x,z]}}}return q}
 function kidCome(){const i=any(plays());who='kid';const c=rimCell(i);who=null;if(!c)return;const v=[5,6,7,8].find(v=>!kids.some(k=>k.v===v))||5+(Math.random()*4|0),g=makeAnimal('farmer',v),k={g,b:g.userData.b,v,n:any(KNAME.filter(n=>!kids.some(q=>q.n===n))),st:'rest',t:.1,ph:0,big:0,hop:0,i:null,sn:1+(Math.random()*2|0)};g.position.set(c[0]+.5,0,c[1]+.5);g.rotation.y=Math.random()*6;kidG.add(g);kids.push(k)}
 function kidLeave(k){k.i=null;k.st='leave';who='kid';const c=rimCell(k.g.position);who=null;if(!c||!kidGo(k,(x,z)=>x===c[0]&&z===c[1]))k.path=null}
@@ -1390,15 +1455,17 @@ function moveKids(dt){const L=plays(),home1=isNight()||isRain(),want=home1?0:kid
  for(const k of[...kids]){const g=k.g,p=g.position,b=k.b;let walk=0,o=null;k.big=Math.max(0,Math.min(1,k.big+dt*(k.st==='leave'&&!k.path&&!k.to?-2.5:2.5)));if(!k.big){kids.splice(kids.indexOf(k),1);kidG.remove(g);continue}
   g.scale.setScalar(SP.farmer.s*KS*k.big);b.head.scale.setScalar(1.28);if(k.i&&!S.items.includes(k.i)){k.i=null;if(k.st!=='leave'){k.st='rest';k.t=.5;p.y=0;g.rotation.z=0}}
   if(k.st==='rest'){if((k.t-=dt)<0){const s=k.sn>0?null:toStand(p,16);k.sn=s?3:(k.sn||0)-1;if(s){k.st='shop';k.shop=s.i;k.path=s.w.slice(1);k.to=null;k.t=1.8}else kidNext(k)}}
-  else if(/walk|leave|shop/.test(k.st)){if(!k.to&&k.path){if(k.path.length){who='kid';let q=0;while(q+1<k.path.length&&q<12&&clear(p.x,p.z,...k.path[q+1]))q++;who=null;k.to=k.path[q];k.path.splice(0,q+1)}else k.path=null}
+  else if(/walk|leave|shop|petz/.test(k.st)){if(!k.to&&k.path){if(k.path.length){who='kid';let q=0;while(q+1<k.path.length&&q<12&&clear(p.x,p.z,...k.path[q+1]))q++;who=null;k.to=k.path[q];k.path.splice(0,q+1)}else k.path=null}
    if(k.to){const dx=k.to[0]-p.x,dz=k.to[1]-p.z,d=Math.hypot(dx,dz),v=2.5*dt;turn({g},dx,dz,dt,12);walk=1.25;k.ph+=dt*13;if(d<=v){p.x=k.to[0];p.z=k.to[1];k.to=null}else{p.x+=dx/d*v;p.z+=dz/d*v}}
    else if(!k.path&&k.st==='shop'){const i=k.shop;if(!S.items.includes(i)){k.st='rest';k.t=.2}else{const [a,b]=dims(i);turn({g},i.x+a/2-p.x,i.z+b/2-p.z,dt,8);if((k.t-=dt)<0){k.s=KS;buy([k],i);k.st='rest';k.t=3}}}
+   else if(!k.path&&k.st==='petz'){const m=petz(k,dt);if(m==='walk')walk=1;else if(m)o={sit:m==='sit',arm:(m==='sit'?.95:1.1)+Math.sin(now*6+k.v)*.2,pet:m}}
    else if(!k.path&&k.st==='walk'){k.st='play';k.t=0;k.T=11+Math.random()*10;k.on=0;k.from=p.clone()}}
   else if(k.st==='play'){k.t+=dt;o=kidPose(k.i,k.s,k.t);const [x,y,z,ry]=kidPlace(k,o);k.on=Math.min(1,k.on+dt*2.2);const u=k.on;p.set(lerp(k.from.x,x,u),lerp(k.from.y,y,u)+(u<1?Math.sin(u*3.1416)*.5:0),lerp(k.from.z,z,u));g.rotation.y=ry;g.rotation.z=(o.rz||0)*u;if(o.walk){walk=1;k.ph+=dt*11}if(o.sw!=null)swung.set(k.i,{...swung.get(k.i),[k.s]:o.sw*u});if(k.i.t==='seesaw')swung.set(k.i,{0:1});if(k.i.t==='spinner')swung.set(k.i,{0:1});
    if(k.t>k.T&&(!/slide|tower|hop/.test(k.i.t)||o.y<.06)){float('♥',p.x,p.y+1.2,p.z,'h');g.rotation.z=0;who='kid';const X=Math.floor(p.x),Z=Math.floor(p.z);let c=null;for(let r=1;r<5&&!c;r++)for(let u=-r;u<=r&&!c;u++)for(let v=-r;v<=r&&!c;v++)if(Math.max(Math.abs(u),Math.abs(v))===r&&pass(X+u,Z+v))c=[X+u+.5,Z+v+.5];who=null;k.st='rest';k.t=1+Math.random()*2;k.off=c?{x:p.x,y:p.y,z:p.z,X:c[0],Z:c[1],t:0}:null}}
+  if(k.h&&k.st!=='petz'){k.h.pal=0;k.h=null}
   if(k.off){const f=k.off;f.t=Math.min(1,f.t+dt*2.4);p.set(lerp(f.x,f.X,f.t),lerp(f.y,0,f.t)+Math.sin(f.t*3.1416)*.4,lerp(f.z,f.Z,f.t));k.t=Math.max(k.t,.3);if(f.t>=1){k.off=null;p.y=0}}
   if(home1&&k.st!=='leave'&&!k.off&&(k.st!=='play'||k.t>1)){if(k.st==='play'){k.T=0}else kidLeave(k)}
-  k.hop=Math.max(0,k.hop-dt*2);if(k.st!=='play'&&!k.off)p.y=Math.abs(Math.sin(k.hop*6.28))*.3;
+  k.hop=Math.max(0,k.hop-dt*2);if(k.st!=='play'&&!k.off)p.y=Math.abs(Math.sin(k.hop*6.28))*.3+(o?.pet==='sit'?.07-KY:0);
   const e=Math.min(1,dt*12),A=(q,z)=>q.rotation.z+=(z-q.rotation.z)*e,sw=Math.sin(k.ph),sit=o&&o.sit,wv=(o&&o.wave)||(k.st==='rest'&&Math.sin(now*.8+k.v)>.6);
   A(b.flL,o&&!o.walk?o.arm:walk?-sw*.8:.05);const eat=nibble(k,dt);if(!eat){A(b.flR,wv?2.5+Math.sin(now*9)*.3:o&&!o.walk?o.arm:walk?sw*.8:.05);A(b.flkR,.3)}A(b.flkL,.3);
   for(const [q,f] of[['L',0],['R',Math.PI]]){const h=k.ph+f;A(b['bl'+q],sit?1.4:walk?Math.sin(h)*.75:o?.leg&&q==='L'?o.leg:0);A(b['blk'+q],sit?-1.1:walk?-Math.max(0,Math.cos(h))*1.1:o?.leg&&q==='L'?-1.2:0)}
@@ -1459,6 +1526,9 @@ const FISH={
  tuna:{n:'טונה',at:'sea',w:3,cm:[80,190],v:4,f:'הטונה לא מפסיקה לשחות, אפילו כשהיא נחה.'},
  octo:{n:'תמנון',at:'sea',w:4,cm:[25,70],v:1,free:1,f:'לתמנון יש שמונה זרועות ושלושה לבבות.'},
  horseS:{n:'סוסון ים',at:'sea',w:4,cm:[6,15],v:1,free:1,f:'אצל סוסוני הים, האבא נושא את הביצים בכיס שבבטן.'},
+ turtle:{n:'צב ים',at:'deep',w:7,cm:[50,110],v:1,free:1,f:'צבת ים חוזרת להטיל ביצים באזור החוף שבו היא בקעה.'},
+ puffer:{n:'נפוחית',at:'deep',w:7,cm:[10,40],v:1,free:1,f:'כשהנפוחית נבהלת, היא בולעת מים ומתנפחת כמו כדור.'},
+ sword:{n:'דג חרב',at:'deep',w:6,cm:[120,300],v:4,f:'החרב של דג החרב היא בעצם הלסת העליונה הארוכה שלו.'},
  amnon:{n:'אמנון',at:'lake',w:10,cm:[15,35],v:1,f:'אצל אמנונים רבים האימא שומרת על הדגיגים בתוך הפה שלה.'},
  carp:{n:'קרפיון',at:'lake',w:8,cm:[30,70],v:2,f:'לקרפיון יש שפמים קטנים ליד הפה. איתם הוא מרגיש אוכל בקרקעית.'},
  cat2:{n:'שפמנון',at:'lake',w:5,cm:[40,110],v:3,f:'השפמנון מוצא אוכל במים עכורים בעזרת השפמים הארוכים שלו.'},
@@ -1471,7 +1541,7 @@ const lineM=new T3.Line(lineG,new T3.LineBasicMaterial({color:'#ffffff'})),bobM=
 lineM.frustumCulled=false;rodG.add(lineM,bobM,fishM,biteB);rodG.visible=false;sc.add(rodG);
 /* the water under a touch: {at, x, z} or null */
 function waterSpot(p,a,b){if(S.map&&p.z<-8.6)return{at:'sea',x:p.x,z:p.z};return/^(water|pond)$/.test(at(a,b)?.t)?{at:'lake',x:p.x,z:p.z}:null}
-function startFish(w){if(working()||T.on)return sfx('no');if(F.mount)rideOff();const p=F.g.position;let c=null,bd=1e9;who='farmer';
+function startFish(w){if(working()||T.on||F.boat)return sfx('no');if(F.mount)rideOff();const p=F.g.position;let c=null,bd=1e9;who='farmer';
  const a=Math.floor(w.x),b=Math.floor(w.z),near=(x,z,d)=>{if(d<bd&&pass(x,z)&&at(x,z)?.t!=='plot'){bd=d;c=[x,z]}};
  if(w.at==='sea'){for(const k of land){const [X,Z]=k.split(',').map(Number);if(Z===-1)for(let x=X*CH;x<X*CH+CH;x++)for(const z of[-8,-7])near(x,z,Math.abs(x+.5-w.x)+(z+8)*3)}}
  else for(let x=a-7;x<=a+7;x++)for(let z=b-7;z<=b+7;z++)near(x,z,Math.hypot(x+.5-w.x,z+.5-w.z)+Math.hypot(x+.5-p.x,z+.5-p.z)*.12);who=null;
@@ -1479,7 +1549,7 @@ function startFish(w){if(working()||T.on)return sfx('no');if(F.mount)rideOff();c
  sel=null;tsel=0;F.want=F.cur=F.act=null;FS={cam:1.6,st:'walk',at:w.at,X:X+dx*k,Z:Z+dz*k,t:0};if(Math.hypot(X-p.x,Z-p.z)>.3&&!walkTo(X,Z,0))hopTo(X,Z);sfx('pop');hint()}
 function endFish(){if(!FS)return;FS=null;rodG.visible=false;F.wait=1;hint()}
 const castAgain=()=>{if(FS){FS.st='cast';FS.t=0;sfx('plant');hint()}};
-function pull(){if(!FS||FS.st!=='bite')return;const L=Object.keys(FISH).filter(k=>FISH[k].at===FS.at||FISH[k].at==='both');let t=Math.random()*L.reduce((n,k)=>n+FISH[k].w,0),id=L[0];for(const k of L)if((t-=FISH[k].w)<0){id=k;break}
+function pull(){if(!FS||FS.st!=='bite')return;const L=Object.keys(FISH).filter(k=>FISH[k].at===FS.at||FISH[k].at==='both'||(FS.at==='deep'&&FISH[k].at==='sea'));let t=Math.random()*L.reduce((n,k)=>n+FISH[k].w,0),id=L[0];for(const k of L)if((t-=FISH[k].w)<0){id=k;break}
  /* a kind that is not in the album yet comes a little sooner */
  const N=L.filter(k=>!S.fs?.[k]);if(S.fs?.[id]&&N.length&&Math.random()<.35)id=any(N);FS.id=id;FS.st='pull';FS.t=0;fishM.clear();fishM.add(mesh(G['fs_'+id]));burst(FS.X,.1,FS.Z,['#fff','#c9f1ff','#8fd6f5'],22,3.4,7);sfx('water');hint()}
 /* called while the farmer stands on the shore */
@@ -1496,21 +1566,21 @@ function caught(id){const f=FISH[id],cm=Math.round(f.cm[0]+(f.cm[1]-f.cm[0])*Mat
  dlg(`<h2 style="margin-bottom:2px">${id==='boot'?'אופס, מגף!':'תפסנו '+f.n+'!'}</h2><img src="${TH['fs_'+id]}" width="190" height="190" alt=""><p style="margin:0;font-size:21px;font-weight:700">${id==='boot'?'':`אורך: ${cm} ס"מ`}${rec?' · שיא חדש!':''}</p>${first?`<p style="margin:6px 0;color:#b26a00;font-weight:700">חדש באלבום הדגים! ${Object.keys(S.fs).length} מתוך ${Object.keys(FISH).length}</p>`:''}<p style="margin:8px 0 14px">${f.f}</p><div class="row c">${id==='boot'?'<button class="big" id="fr">לזרוק לפח (+10)</button>':`${f.free?'':`<button class="big y" id="fk">לשמור במחסן <span class="pr" style="margin:0"><img src="${TH.fish}" alt="">${f.v}</span></button>`}<button class="big" id="fr">להחזיר למים ♥</button>`}<button class="big g" id="fa">האלבום</button></div>`,1);
  $('fr').onclick=()=>over(0);if($('fk'))$('fk').onclick=()=>over(1);$('fa').onclick=()=>{fishAlbum()};onClose=()=>{if(FS&&FS.st==='show')castAgain()}}
 let onClose=null;
-function fishAlbum(){const s=S.fs||{},L=Object.keys(FISH);dlg(`<div class="row" style="margin-bottom:8px"><h2 style="margin:0">אלבום הדגים</h2><button class="x" data-x aria-label="סגירה">×</button></div><p>מצאנו ${L.filter(i=>s[i]).length} מתוך ${L.length}. חלק מהם חיים רק באגם, וחלק רק בים.</p><div class="cards">${L.map(i=>`<div class="card"><img src="${TH['fs_'+i]}" alt="" style="${s[i]?'':'filter:brightness(0);opacity:.16'}">${s[i]?FISH[i].n:'?'}<br><span style="font-weight:500;font-size:15px">${s[i]?(i==='boot'?`×${s[i][0]}`:`×${s[i][0]} · שיא ${s[i][1]} ס"מ`):{sea:'בים',lake:'באגם',both:'בכל מקום'}[FISH[i].at]}</span></div>`).join('')}</div>`);onClose=()=>{if(FS&&FS.st==='show')castAgain()}}
+function fishAlbum(){const s=S.fs||{},L=Object.keys(FISH);dlg(`<div class="row" style="margin-bottom:8px"><h2 style="margin:0">אלבום הדגים</h2><button class="x" data-x aria-label="סגירה">×</button></div><p>מצאנו ${L.filter(i=>s[i]).length} מתוך ${L.length}. חלק חיים באגם, חלק בים, ולחלק מגיעים רק בסירה.</p><div class="cards">${L.map(i=>`<div class="card"><img src="${TH['fs_'+i]}" alt="" style="${s[i]?'':'filter:brightness(0);opacity:.16'}">${s[i]?FISH[i].n:'?'}<br><span style="font-weight:500;font-size:15px">${s[i]?(i==='boot'?`×${s[i][0]}`:`×${s[i][0]} · שיא ${s[i][1]} ס"מ`):{sea:'בים',lake:'באגם',deep:'בים העמוק, מהסירה',both:'בכל מקום'}[FISH[i].at]}</span></div>`).join('')}</div>`);onClose=()=>{if(FS&&FS.st==='show')castAgain()}}
 const fishBar=B=>`<img src="${TH.rod}" width="46" height="46" alt=""><span style="min-width:150px">${{walk:'הולכים לגדה…',cast:'זורקים את החכה',wait:'שקט… מחכים לדג',bite:'<b style="font-size:20px">דג! מושכים עכשיו!</b>',pull:'מושכים!',show:''}[FS.st]}</span>${FS.st==='bite'?B('pullB','למשוך!','r'):''}${B('falB','אלבום','y')}${B('fendB','סיום')}`;
 
 /* ================= Wishes: a visitor, or a child of the playground, would like to see something. S.wi = {id, n: how many there should be, who} ================= */
 let wiT=25,wiK=null,wiB=null;const wiG=new T3.Group;sc.add(wiG);
 const countOf=id=>C[id].k==='animal'?S.animals.filter(a=>a.t===id).length:S.items.filter(i=>i.t===id).length,AD=['דנה','יוסי','רותי','אבי','מיכל','עמית','שירה','ארז'];
 const guests=()=>[...vis.filter(v=>v.st!=='bye').flatMap(v=>v.L),...kids.filter(k=>k.st!=='leave')];
-function newWish(){const l=level(),max=Math.max(250,S.coins*.9),L=CAT.filter(c=>(/animal|play|decor|sea|snack|tree/.test(c.k)||/^(shade|pergola|mill|well|cottage|water)$/.test(c.id))&&V(c.id,'lvl')<=l&&V(c.id,'cost')<=max),N=L.filter(c=>!countOf(c.id)&&c.id!==S.wl);let c,n=1;
+function newWish(){const l=level(),max=Math.max(250,S.coins*.9),L=CAT.filter(c=>c.id!=='petpen'&&(/animal|play|decor|sea|snack|tree/.test(c.k)||/^(shade|pergola|mill|well|cottage|water)$/.test(c.id))&&V(c.id,'lvl')<=l&&V(c.id,'cost')<=max),N=L.filter(c=>!countOf(c.id)&&c.id!==S.wl);let c,n=1;
  if(N.length)c=any(N);else{const M=L.filter(c=>/^(flowers|tulips|bench|lamp|apple|orange|palm|blossom)$/.test(c.id)&&c.id!==S.wl);c=any(M.length?M:[C.flowers]);n=countOf(c.id)+2}return{id:c.id,n}}
 const wishPay=w=>Math.round((40+V(w.id,'cost')*.3)/5)*5,wishText=w=>w.n>1?`שיהיו בחווה ${w.n} כאלה: ${C[w.id].n}`:`לראות בחווה ${C[w.id].n}`;
 function moveWish(dt){const w=S.wi;if((wiT-=dt)<0){wiT=.8;
   if(w){if(countOf(w.id)>=w.n){const pay=wishPay(w),t=any(STK()),k=wiK;S.wl=w.id;S.wi=null;S.wd=(S.wd||0)+1;S.coins+=pay;S.st=S.st||{};S.st[t]=(S.st[t]||0)+1;sfx('level');if(k){k.hop=1;const q=k.g.position;burst(q.x,1.6,q.z,['#ff6fa5','#ffd23c','#fff','#8fd6f5'],34,5)}toast(w.id,`המשאלה של ${esc(w.who)} התגשמה! ${pay} מטבעות ומדבקה`,stickers);wiK=null;wiT=50+Math.random()*50;done()}}
   else{const L=guests();if(L.length){const k=any(L);S.wi={...newWish(),who:k.n||(k.n=any(AD))};wiK=k;wiT=.8;save();ui()}else wiT=5}
   if(S.wi){const L=guests();if(!L.includes(wiK))wiK=any(L)||null}}
- const on=S.wi&&wiK;if(!on){wiG.visible=false;return}if(wiB!==S.wi.id){wiB=S.wi.id;wiG.clear();wiG.add(bubble(S.wi.id))}wiG.visible=true;const q=wiK.g.position,s=1+Math.sin(now*3)*.05;wiG.children[0].scale.set(s,s,1);wiG.position.set(q.x,q.y+(wiK.s>.7?1.95:1.65),q.z)}
+ const on=S.wi&&wiK&&!S.nb;if(!on){wiG.visible=false;return}if(wiB!==S.wi.id){wiB=S.wi.id;wiG.clear();wiG.add(bubble(S.wi.id))}wiG.visible=true;const q=wiK.g.position,s=1+Math.sin(now*3)*.05;wiG.children[0].scale.set(s,s,1);wiG.position.set(q.x,q.y+(wiK.s>.7?1.95:1.65),q.z)}
 function wishDlg(){const w=S.wi;if(!w)return;const no=countOf(w.id),c=C[w.id];dlg(`<h2>המשאלה של ${esc(w.who)}</h2><img src="${TH[w.id]}" width="170" height="170" alt=""><p style="font-size:21px;margin:4px 0">"הייתי רוצה ${wishText(w)}!"</p>${w.n>1?`<p style="margin:4px 0">יש כבר ${no} מתוך ${w.n}</p>`:''}<p>הפרס: <span class="pr" style="font-weight:700"><img src="${TH.coin}" alt="">${wishPay(w)}</span> ומדבקה. אין מה למהר.</p><div class="row c"><button class="big" id="wgo">לחנות</button><button class="big g" id="wno">משאלה אחרת</button><button class="big g" data-x>אחר כך</button></div>`,1);
  $('wgo').onclick=()=>{tab=c.k;sfx('pop');shop();const e=$('box').querySelector(`[data-buy="${w.id}"]`);if(e){e.style.boxShadow='inset 0 0 0 4px #ffc62e';e.scrollIntoView({block:'center'})}};$('wno').onclick=()=>{S.wl=w.id;S.wi={...newWish(),who:w.who};sfx('pop');done();wishDlg()}}
 
@@ -1547,8 +1617,8 @@ function headParts(c){const h=PAL.hc[c.hc],k=PAL.b[c.tc],o=[],two=(p,q)=>o.push(
  if(x.includes('m')){const q=c.h<6?h:'#6d4218';two(['sph',q,.225,1.215,.045,.03,.027,.055,.25])}
  if(x.includes('f'))for(const [y,z] of[[1.27,.1],[1.25,.13],[1.285,.13]])two(['dot','#b8794a',.195,y,z,.009]);
  if(x.includes('e'))two(['dot','#ffc62e',.0,1.2,.235,.022]);return o}
-const meC={};
-function makeMe(c){const g=makeAnimal('farmer',0),d=AN.farmer,k=JSON.stringify(c);if(meC.k!==k){meC.k=k;meC.geo=d.tint({a:PAL.b[c.a],b:PAL.b[c.b],s:PAL.s[c.s],h:PAL.o[c.o]});const j=d.J[d.ix.head];meC.head=model(headParts(c)).translate(-j.x,-j.y,-j.z)}
+const meM=new Map;
+function makeMe(c){const g=makeAnimal('farmer',0),d=AN.farmer,k=JSON.stringify(c);let meC=meM.get(k);if(!meC){if(meM.size>40)meM.clear();meM.set(k,meC={});meC.geo=d.tint({a:PAL.b[c.a],b:PAL.b[c.b],s:PAL.s[c.s],h:PAL.o[c.o]});const j=d.J[d.ix.head];meC.head=model(headParts(c)).translate(-j.x,-j.y,-j.z)}
  g.children[0].geometry=meC.geo;const H=g.userData.b.head;H.remove(H.children[1]);H.add(mesh(meC.head));return g}
 /* a small second stage for looking at the farmer from all sides */
 let me=null;function meStage(){if(me)return me;try{const r=new T3.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(260,320,false);r.outputEncoding=T3.sRGBEncoding;const s=new T3.Scene,d=lights(s);d.position.set(5,8,6);const c=new T3.PerspectiveCamera(24,260/320,.1,50);c.position.set(5.1,1.9,0);c.lookAt(0,.8,0);me={r,s,c,g:null}}catch(e){me={}}return me}
@@ -1560,7 +1630,65 @@ function design(tab2='h'){const c=S.ch={...ch()},m=meStage(),sw=(k,L)=>`<div cla
  const again=()=>{dress();shotMe();sfx('pop');done();design(tab2)};if(m.r){shotMe();const e=m.r.domElement;e.style.cssText='width:100%;max-width:260px;display:block;margin:auto';$('meP').append(e);const run=()=>{if(!$('meP')||!m.g)return;m.g.rotation.y=-.45+Math.sin(performance.now()/1400)*.9;m.g.userData.b.flR.rotation.z=Math.sin(performance.now()/300)>.2&&performance.now()%5000<1800?2.4+Math.sin(performance.now()/90)*.3:.05;m.r.render(m.s,m.c);m.f=requestAnimationFrame(run)};cancelAnimationFrame(m.f);run()}
  const on=(k,f)=>$('box').querySelectorAll(k).forEach(b=>b.onclick=()=>f(b));on('[data-c]',b=>{c[b.dataset.c]=+b.dataset.i;if(b.dataset.c==='tc'&&!c.t)c.t=2;again()});on('[data-xx]',b=>{const k=b.dataset.xx;c.x=c.x.includes(k)?c.x.replace(k,''):c.x+k;again()});on('[data-tb]',b=>{sfx('pop');design(b.dataset.tb)});on('#sexB',()=>{S.fc=S.fc?0:1;again()});on('#rndB',()=>{const R=n=>Math.random()*n|0;Object.assign(c,{s:R(PAL.s.length),h:R(6),hc:R(PAL.hc.length),t:R(HATN.length),tc:R(PAL.b.length),b:R(PAL.b.length),a:R(PAL.b.length),o:R(PAL.o.length),x:Object.keys(XN).filter(k=>Math.random()<.22).join('')});again()});$('fnm').onchange=e=>{S.fn=e.target.value.trim().slice(0,14);done()}}
 
-function endFishQuiet(){if(FS){FS=null;rodG.visible=false;F.wait=1}}
+function endFishQuiet(){if(FS&&ME){FS=null;rodG.visible=false;F.wait=1}}
+/* ================= Helpers: people the player chooses. S.hp = {id: role}, S.fr 0: the farmer keeps working beside them, S.hh 1: they also pick and collect =================
+   A helper is an object like F, and moveFarmer moves it while F points at it */
+const HELP={dana:{n:'דנה',f:1,c:{s:1,h:3,hc:2,t:2,tc:8,b:2,a:6,o:2}},yossi:{n:'יוסי',c:{s:2,h:0,hc:0,t:1,tc:3,b:3,a:10,o:0}},miri:{n:'מירי',f:1,c:{s:3,h:4,hc:1,t:4,tc:0,b:7,a:5,o:5}},amir:{n:'אמיר',c:{s:4,h:0,hc:0,t:0,tc:0,b:5,a:6,o:1,x:'m'}},noa:{n:'נועה',f:1,c:{s:0,h:1,hc:5,t:3,tc:1,b:4,a:0,o:4}},grandpa:{n:'סבא משה',c:{s:1,h:0,hc:6,t:1,tc:0,b:9,a:4,o:0,x:'gm'}},grandma:{n:'סבתא רות',f:1,c:{s:0,h:5,hc:6,t:0,tc:8,b:8,a:7,o:5,x:'g'}},tal:{n:'טל',c:{s:2,h:4,hc:3,t:2,tc:6,b:1,a:3,o:3}},shira:{n:'שירה',f:1,c:{s:5,h:2,hc:0,t:7,tc:2,b:0,a:2,o:6,x:'e'}},eli:{n:'אלי',c:{s:3,h:6,hc:0,t:5,tc:0,b:6,a:1,o:1}}};
+const ROLE={all:'הכול',field:'שדה',pets:'חיות'},HMAX=6,HPIC={};let crew=[];const crewG=new T3.Group;sc.add(crewG);
+const rests=()=>crew.length>0&&S.fr!==0;
+const roleJobs=r=>({f:r!=='field',w:r!=='pets',p:r!=='field',h:r!=='pets'&&S.hh,g:r!=='field'&&S.hh});
+function syncCrew(all){if(all){crew=[];crewG.clear()}const H=S.hp||{};crew=crew.filter(w=>H[w.H]||(crewG.remove(w.g),false));for(const id in H){if(!HELP[id])continue;let w=crew.find(q=>q.H===id);if(!w){const g=makeMe(HELP[id].c),p=ME.g.position;who='farmer';let c=[p.x,p.z];for(let k=0;k<60;k++){const X=p.x+(Math.random()-.5)*12,Z=p.z+(Math.random()-.5)*12;if(pass(Math.floor(X),Math.floor(Z))&&at(Math.floor(X),Math.floor(Z))?.t!=='plot'){c=[X,Z];break}}who=null;g.position.set(c[0],0,c[1]);g.rotation.y=Math.random()*6;crewG.add(g);crew.push(w={g,b:g.userData.b,H:id,path:null,to:null,want:null,cur:null,act:null,ride:0,ph:0,wait:Math.random()*2,leap:null,off:0,held:null,hop:0});burst(c[0],1,c[1],['#ffd23c','#8fd6f5','#fff'],12,2.5)}w.j=roleJobs(H[id])}}
+function moveCrew(dt){moveFarmer(dt);for(const w of crew){F=w;try{moveFarmer(dt)}finally{F=ME}w.hop=Math.max(0,w.hop-dt*2);if(w.hop)w.g.position.y+=Math.abs(Math.sin(w.hop*6.28))*.25}}
+/* what the others are already doing, so that two people do not run to the same thing */
+const taken=()=>new Set([ME,...crew].filter(w=>w!==F).flatMap(w=>[w.cur?.i,w.cur?.h,w.want?.h]));
+/* the player touched something and the farmer rests: the closest free helper goes there */
+function sendHelper(w){const L=crew.filter(q=>!q.want&&!q.act&&!q.leap&&!q.cur?.run);if(!L.length)return;L.sort((a,b)=>Math.hypot(a.g.position.x-w.x,a.g.position.z-w.z)-Math.hypot(b.g.position.x-w.x,b.g.position.z-w.z))[0].want=w}
+function hiCrew(w){const h=HELP[w.H],p=w.g.position;w.hop=1;sfx('pop');float('♥',p.x,1.7,p.z,'h');toast('h_'+w.H,any([`${h.n}: בוקר טוב! מה עושים היום?`,`${h.n}: איזו חווה נהדרת.`,`${h.n}: אני כבר שם!`]),crewDlg)}
+function hpic(id){if(HPIC[id])return HPIC[id];const m=meStage();if(!m.r)return HPIC[id]=TH['h_'+id]=TH[HELP[id].f?'farmer1':'farmer'];if(m.g)m.s.remove(m.g);m.g=makeMe(HELP[id].c);m.g.rotation.y=-.45;m.s.add(m.g);m.r.render(m.s,m.c);return HPIC[id]=TH['h_'+id]=m.r.domElement.toDataURL()}
+function crewDlg(){const H=S.hp=S.hp||{},n=Object.keys(H).length,sw=(id,on,t)=>`<button class="big ${on?'':'g'}" id="${id}" aria-pressed="${on}">${on?'✓ ':''}${t}</button>`,keep=$('crw')?$('box').scrollTop:0;
+ dlg(`<div class="row" id="crw"><h2 style="margin:0;flex:1">עוזרים בחווה · ${n}</h2><button class="x" data-x aria-label="סגירה">×</button></div><p>נוגעים במי שרוצים שיעבוד איתנו. אפשר עד ${HMAX} ביחד.</p>
+ <div class="cards">${Object.entries(HELP).map(([id,h])=>`<div class="card" style="${H[id]?'box-shadow:inset 0 0 0 4px var(--leaf)':''}"><button data-hi="${id}" aria-pressed="${!!H[id]}" style="width:100%;font-weight:700;font-size:17px;background:none"><img src="${hpic(id)}" alt="" style="height:104px;width:auto;max-width:100%">${h.n}<br><span style="font-size:15px;color:${H[id]?'#b23b2e':'#2f7a22'}">${H[id]?'לסיים עבודה':'להזמין'}</span></button>${H[id]?`<div class="row c" style="gap:4px;margin-top:6px">${Object.keys(ROLE).map(r=>`<button data-rl="${id}:${r}" aria-pressed="${H[id]===r}" style="min-height:40px;padding:4px 8px;border-radius:12px;font-size:14px;font-weight:700;background:${H[id]===r?'#ffc62e':'#efe7da'}">${ROLE[r]}</button>`).join('')}</div>`:''}</div>`).join('')}</div>
+ <div class="row" style="margin-top:14px">${sw('hfr',S.fr!==0,'החוואי נח כשיש עוזרים')}${sw('hhh',!!S.hh,'מותר להם גם לקטוף ולאסוף מתנות')}</div><p class="note" style="margin:10px 0 0">בשדה הם משקים ומטפלים בערוגות. עם החיות הם ממלאים אוכל ומים ומלטפים.</p>`);$('box').scrollTop=keep;
+ const on=(k,f)=>$('box').querySelectorAll(k).forEach(b=>b.onclick=()=>{f(b);sfx('pop');syncCrew();done();crewDlg()});
+ on('[data-hi]',b=>{const id=b.dataset.hi;if(H[id])delete H[id];else if(n<HMAX)H[id]='all';else toast('farmer',`כבר יש ${HMAX} עוזרים`)});on('[data-rl]',b=>{const [id,q]=b.dataset.rl.split(':');H[id]=q});on('#hfr',()=>S.fr=S.fr===0?1:0);on('#hhh',()=>S.hh=S.hh?0:1)}
+
+/* ================= The petting corner: children sit down beside the animals that live around the sign ================= */
+const zones=new Map;
+/* the squares around a sign: a closed pen, or what is close to the sign when there is no fence */
+function zone(i){const o=zones.get(i);if(o&&now-o.t<2.5&&now>=o.t)return o.s;who=null;const s=new Set;let n=0;for(const [a,b] of DIR){if(!pass(i.x+a,i.z+b))continue;route(i.x+a+.5,i.z+b+.5,(x,z)=>{s.add(key(x,z));return ++n>260},400);break}if(s.size>200)for(const k of[...s]){const [x,z]=k.split(',').map(Number);if(Math.hypot(x-i.x,z-i.z)>5)s.delete(k)}zones.set(i,{t:now,s});return s}
+const inZone=(h,s)=>s.has(key(Math.floor(h.g.position.x),Math.floor(h.g.position.z)));
+function petz(k,dt){const p=k.g.position,free=()=>{if(k.h){k.h.pal=0;k.h.wait=1+Math.random()*2;k.h=null}};
+ if(!k.h||!herd.includes(k.h)){k.h=null;k.pet=0;if(k.left--<=0){k.st='rest';k.t=.4;return}const s=zone(k.i),L=herd.filter(h=>inZone(h,s)&&!h.pal&&!h.leap&&!h.eat&&!flock.has(h)&&F.mount!==h&&h!==k.last);if(!L.length){k.st='rest';k.t=1;return}
+  L.sort((a,b)=>SP[a.a.t].s-SP[b.a.t].s);const h=L[Math.floor(Math.random()**1.6*L.length)],q=h.g.position,X=Math.floor(q.x),Z=Math.floor(q.z);if(!kidGo(k,(x,z)=>Math.abs(x-X)+Math.abs(z-Z)<=1)){k.path=null;return}h.to=h.path=null;h.rest=0;h.food=0;h.pal=1;k.h=k.last=h;k.pet=5;k.hn=0;return}
+ const h=k.h,q=h.g.position,dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz),r=.28+SP[h.a.t].s*(SP[h.a.t].s>.8?.62:.4);turn(k,dx,dz,dt,9);
+ if(d>r+.06&&k.pet>4.4){const v=Math.min(d-r,1.7*dt);p.x+=dx/d*v;p.z+=dz/d*v;k.ph+=dt*11;return'walk'}
+ k.pet-=dt;h.wait=1;turn(h,-dz,dx,dt,3);const m=Math.floor((4.4-k.pet)/1.3);if(m>=k.hn){k.hn++;float('♥',q.x,SP[h.a.t].H*.8,q.z,'h');if(k.hn===2)h.hop=.5}if(k.pet<=0){free();return}return SP[h.a.t].s>.8?'stand':'sit'}
+/* a whole petting corner in one piece */
+function stampPen(x,z,c){const N=[],W=8,H=6,add=(t,a,b,o)=>{const i={t,x:x+a,z:z+b,...o};N.push(i);S.items.push(i);popT.set(i,now+Math.random()*.2)};
+ for(let b=0;b<H;b++)for(let a=0;a<W;a++)if(!a||!b||a===W-1||b===H-1)add(b===H-1&&a===4?'gate':'fence',a,b,{r:b===0||b===H-1?0:1});
+ add('petsign',2,4);add('trough',1,1,{fd:'f_carrot',n:MEALS});add('drink',2,1,{n:MEALS});add('flowers',6,4);add('tulips',5,1);index();add('pergola',1,1);
+ const A=[['rabbit',3.5,2.6,0],['rabbit',5.4,3.3,1],['guinea',4.5,4.3,0],['hamster',2.6,3.3,0]].map(([t,a,b,q])=>{const n={t,x:x+a,z:z+b,at:Date.now(),c:q,f:0};nm(n);S.animals.push(n);return n});
+ S.coins-=c;did({add:N,addA:A,c});index();doBuild();doAnimals();doCust();sfx('level');burst(x+4,.5,z+3,['#ff6fa5','#fff','#ffd23c'],40,5);gain(C.petpen.xp);setPlace(null);toast('petsign','פינת הליטוף מוכנה! אפשר להביא לכאן עוד חיות');done()}
+
+/* ================= The fishing boat of a farm by the sea. F.boat = {x, z, ry, v, to, land, i: the boat on the beach} ================= */
+const boatG=new T3.Group;boatG.add(mesh(G.boatw));boatG.visible=false;sc.add(boatG);
+function boatAsk(i){sfx('pop');if(!S.map)return toast('boat','הסירה יכולה להפליג רק בחווה על שפת הים');if(working()||T.on)return sfx('no');dlg(`<h2>יוצאים לים?</h2><img src="${TH.boat}" width="180" height="180" alt=""><p>בים העמוק חיים דגים שלא מגיעים לחוף. נוגעים במים כדי לשוט, ועוצרים לדוג איפה שרוצים.</p><div class="row c"><button class="big" id="bgo">לצאת לים</button><button class="big g" data-x>לא עכשיו</button></div>`,1);$('bgo').onclick=()=>{close();sail(i)}}
+function sail(i){if(!S.map||F.boat)return;endFish();if(F.mount)rideOff();F.upon=null;F.want=F.cur=F.act=F.path=F.to=F.leap=null;hold('');sel=null;tsel=0;const [w]=dims(i);F.boat={x:i.x+w/2,z:-10.6,ry:1.571,v:0,to:[i.x+w/2,-14],i,cam:1};sailing=1;tool='hand';place=null;sfx('water');burst(F.boat.x,.1,-10.4,['#fff','#c9f1ff'],26,3.4,7);ui()}
+function ashore(){const B=F.boat;if(!B)return;endFish();F.boat=null;sailing=0;boatG.visible=false;const p=F.g.position;let c=null,bd=1e9;who='farmer';for(const k of land){const [X,Z]=k.split(',').map(Number);if(Z===-1)for(let x=X*CH;x<X*CH+CH;x++)for(let z=-8;z<-4;z++){const d=Math.abs(x+.5-B.x)+(z+8)*2;if(d<bd&&pass(x,z)){bd=d;c=[x,z]}}}who=null;p.y=0;F.g.rotation.z=0;if(c)hopTo(c[0]+.5,c[1]+.5);else placeFarmer();F.wait=2;sfx('water');setCam();ui()}
+const toShore=()=>{const B=F.boat;if(B){endFish();B.to=[Math.max(bounds[0]+1,Math.min(bounds[1]-1,B.x)),-10.3];B.land=1;ui()}};
+function sailTo(x,z){const B=F.boat;if(FS)endFish();B.land=0;B.to=[Math.max(bounds[0]-20,Math.min(bounds[1]+20,x)),Math.max(-32,Math.min(-10.6,z))];burst(B.to[0],.05,B.to[1],['#fff','#ffe58a'],9,1.8,6)}
+function boatFish(){const B=F.boat;if(!B||FS)return;B.to=null;B.v=0;const a=B.ry-1.2;FS={cam:0,here:1,st:'cast',at:'deep',X:B.x+Math.cos(a)*2.7,Z:Math.min(-10,B.z-Math.sin(a)*2.7),t:0};sfx('plant');hint()}
+function boatStep(dt){const B=F.boat,g=F.g,free=$('ov').hidden,kx=free?(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0):0,ky=free?(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0):0;let dx=0,dz=0,go=0;
+ if(kx||ky){if(FS)endFish();B.to=null;B.land=0;dx=kx-ky;dz=-kx-ky;const l=Math.hypot(dx,dz);dx/=l;dz/=l;go=1}else if(B.to&&!FS){dx=B.to[0]-B.x;dz=B.to[1]-B.z;const d=Math.hypot(dx,dz);if(d<.35){B.to=null;if(B.land)return ashore()}else{dx/=d;dz/=d;go=Math.min(1,d/1.6)}}
+ B.v+=((go?4.6*go:0)-B.v)*Math.min(1,dt*2.2);if(go){let w=Math.atan2(-dz,dx)-B.ry;w=Math.atan2(Math.sin(w),Math.cos(w));B.ry+=w*Math.min(1,dt*3.2);if(Math.abs(w)>1.3)B.v*=.9}
+ const X=B.x+Math.cos(B.ry)*B.v*dt,Z=B.z-Math.sin(B.ry)*B.v*dt;B.x=Math.max(bounds[0]-20,Math.min(bounds[1]+20,X));B.z=Math.max(-32,Math.min(-10.2,Z));
+ const y=-.06+Math.sin(now*1.7)*.045,roll=Math.sin(now*1.3)*.045;boatG.visible=true;boatG.position.set(B.x,y,B.z);boatG.rotation.set(roll,B.ry,Math.sin(now*1.7+1)*.03+B.v*.014);boatG.scale.setScalar(1.15);
+ const c=Math.cos(B.ry),n=Math.sin(B.ry);g.position.set(B.x-.4*c,y+.1,B.z+.4*n);if(!FS){let w=B.ry-g.rotation.y;w=Math.atan2(Math.sin(w),Math.cos(w));g.rotation.y+=w*Math.min(1,dt*9)}
+ if(B.v>.6&&Math.random()<dt*14)burst(B.x-c*1.3,.02,B.z+n*1.3,['#fff','#dff6ff'],2,1.1,4,.8,.1);
+ if(B.v>.3||B.cam>0){B.cam-=dt;const e=Math.min(1,dt*2.6);tx+=(B.x-tx)*e;tz+=(B.z-tz)*e;setCam()}
+ if(FS){fishStep(dt)}}
+const boatBar=B=>`<img src="${TH.boat}" width="46" height="46" alt=""><span>שטים! נוגעים במים לאן, או משתמשים בחצים</span>${B('bfB','לדוג כאן','')}${B('falB','אלבום','y')}${B('bshB','לחוף')}`;
+
 /* learning cards, album and the farmer's own card */
 const nameOf=id=>INFO[id].n||C[id]?.n||'', picOf=id=>id==='farmer'?TH.me||shotMe():TH[id==='plot'?'hoe':id]||TH.lens;
 const voice=()=>window.speechSynthesis?.getVoices().find(v=>/^(he|iw)/i.test(v.lang));window.speechSynthesis?.getVoices();
@@ -1576,8 +1704,8 @@ $('learn').onclick=()=>{audio();S.learn=S.learn?0:1;place=moving=null;flock.clea
 let factT=0,factOff;function toast(p,t,go){const e=$('fact');e.innerHTML=`<img src="${TH[p]||p}" width="54" height="54" alt=""><span><b>${t}</b></span>`;e.hidden=false;e.onclick=()=>{e.hidden=true;go&&go()};clearTimeout(factOff);factOff=setTimeout(()=>e.hidden=true,6000)}
 function didYouKnow(id){if(!S.learn||!INFO[id]||now-factT<20&&factT||!$('ov').hidden)return;factT=now;const n=INFO[id],L=[...n.f,n.b],e=$('fact');e.innerHTML=`<img src="${picOf(id)}" width="54" height="54" alt=""><span><b>הידעתם?</b> ${L[Math.random()*L.length|0]}</span>`;e.hidden=false;e.onclick=()=>{e.hidden=true;learn(id)};clearTimeout(factOff);factOff=setTimeout(()=>e.hidden=true,9000)}
 const FT={f:'ממלא חצי כשנגמר האוכל או המים',h:'קוטף כשמשהו בשל',w:'משקה צמחים',p:'מלטף את החיות',g:'אוסף מתנות מהחיות'};
-function farmerCard(){sfx('pop');dlg(`<div class="row"><img src="${TH.me||shotMe()}" height="130" alt=""><div style="flex:1"><h2 style="margin:0 0 4px">${esc(myName())}</h2><p style="margin:0">מה לעשות לבד, כשאין לנו משימה אחרת?</p></div><button class="x" data-x aria-label="סגירה">×</button></div><div class="row" style="margin:14px 0">${Object.keys(FT).map(k=>`<button class="big ${fj(k)?'':'g'}" data-j="${k}" aria-pressed="${!!fj(k)}">${fj(k)?'✓ ':''}${FT[k]}</button>`).join('')}</div><div class="row"><button class="big" id="desB">לעצב את הדמות</button><button class="big y" id="visB">כמה אורחים באים?</button><button class="big y" id="fshB">אלבום הדגים</button></div>`);
- $('box').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const k=b.dataset.j;S.fj={...S.fj,[k]:fj(k)?0:1};done();farmerCard()});$('visB').onclick=visDlg;$('desB').onclick=()=>design();$('fshB').onclick=fishAlbum}
+function farmerCard(){sfx('pop');dlg(`<div class="row"><img src="${TH.me||shotMe()}" height="130" alt=""><div style="flex:1"><h2 style="margin:0 0 4px">${esc(myName())}</h2><p style="margin:0">מה לעשות לבד, כשאין לנו משימה אחרת?</p></div><button class="x" data-x aria-label="סגירה">×</button></div><div class="row" style="margin:14px 0">${Object.keys(FT).map(k=>`<button class="big ${fj(k)?'':'g'}" data-j="${k}" aria-pressed="${!!fj(k)}">${fj(k)?'✓ ':''}${FT[k]}</button>`).join('')}</div><div class="row"><button class="big" id="desB">לעצב את הדמות</button><button class="big y" id="crwB">עוזרים בחווה${crew.length?`: ${crew.length}`:''}</button><button class="big y" id="visB">כמה אורחים באים?</button><button class="big y" id="fshB">אלבום הדגים</button></div>`);
+ $('box').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const k=b.dataset.j;S.fj={...S.fj,[k]:fj(k)?0:1};done();farmerCard()});$('crwB').onclick=()=>{sfx('pop');crewDlg()};$('visB').onclick=visDlg;$('desB').onclick=()=>design();$('fshB').onclick=fishAlbum}
 /* parents' corner */
 function gate(next){const a=6+Math.random()*4|0,b=6+Math.random()*4|0;dlg(`<h2>רק להורים</h2><p>כמה זה <bdi dir="ltr">${a} × ${b}</bdi>?</p><form id="gate" class="row c"><input id="ans" inputmode="numeric" autocomplete="off" size="4" aria-label="תשובה"><button class="big">כניסה</button></form><br><button class="big g" data-x>חזרה לחווה</button>`,1);$('ans').focus();$('gate').onsubmit=e=>{e.preventDefault();if(+$('ans').value===a*b)next();else{$('ans').value='';sfx('no')}}}
 $('par').onclick=()=>gate(parents);
@@ -1658,7 +1786,7 @@ function drawItems(){live.begin();
   else if(isF(i.t)){const w=calm?0:Math.sin(now+i.x)*.02;live.put(trunk(i.t),x,0,z,0,s,s,w);const q=prog(i,i.t);if(q>.3)live.put(i.t+'_f',x,(1-(q<1?q:1))*.3,z,0,s*(q<1?.75+.2*q:1),undefined,w)}
   else if(i.t==='fence'){live.put('post',x,0,z,0,s);const L=[0,1,2,3].filter(q=>joins(i,q)),ends=L.length<2?[0,1,2,3].filter(q=>points(i,q)&&!L.includes(q)):[];
    for(const q of[...L,...ends])live.put('railh',x,0,z,-q*1.5708);for(const q of ends)live.put('post',x+DIR[q][0]*.46,0,z+DIR[q][1]*.46,0,.82*s)}
-  else if(i.t==='gate'){const al=(i.r||0)%2===0,ry=al?0:-1.5708,q=i.o||(Math.hypot(F.g.position.x-x,F.g.position.z-z)<1.1&&!F.ride)||(T.on&&Math.hypot(tractor.position.x-x,tractor.position.z-z)<1.9)||kids.some(k=>Math.hypot(k.g.position.x-x,k.g.position.z-z)<1)?1:0;let k=dq.get(i);k=k==null?q:k+(q-k)*.12;dq.set(i,k);live.put('gpost',x,0,z,ry,s);live.put('gdoor',x-(al?.4:0),0,z-(al?0:.4),ry-k*1.7,s)}
+  else if(i.t==='gate'){const al=(i.r||0)%2===0,ry=al?0:-1.5708,q=i.o||(Math.hypot(F.g.position.x-x,F.g.position.z-z)<1.1&&!F.ride)||(T.on&&Math.hypot(tractor.position.x-x,tractor.position.z-z)<1.9)||kids.some(k=>Math.hypot(k.g.position.x-x,k.g.position.z-z)<1)||crew.some(k=>Math.hypot(k.g.position.x-x,k.g.position.z-z)<1.1)?1:0;let k=dq.get(i);k=k==null?q:k+(q-k)*.12;dq.set(i,k);live.put('gpost',x,0,z,ry,s);live.put('gdoor',x-(al?.4:0),0,z-(al?0:.4),ry-k*1.7,s)}
   else if(i.t==='hedge'){live.put('hedge',x,0,z,(i.r||0)%2*1.5708,s);for(const q of[0,1])if(joins(i,q))live.put('hedgex',x,0,z,-q*1.5708)}
   else if(i.t==='trough'){const q=(i.r||0)*1.5708;live.put('trough',x,0,z,q,s);if(i.n>0)live.put('h_'+i.fd,x,-.13+.13*i.n/MEALS,z,q,s)}
   else if(i.t==='drink'){const q=(i.r||0)*1.5708;live.put('drink',x,0,z,q,s);if(i.n>0)live.put('drinkw',x,.12+.21*i.n/MEALS,z,q,s)}
@@ -1676,8 +1804,8 @@ function ringPut(p){if(rn<800){rm.setPosition(p);rg.setMatrixAt(rn++,rm)}}functi
 let last=performance.now(),bornT=0;
 function frame(t){
  const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;now+=dt;
- const k=D*.6*dt,h=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),v=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);if((h||v)&&$('ov').hidden&&!F.mount&&T.on!=='drive'){tx+=(h-v)*k*.7;tz+=(-h-v)*k*.7;setCam()}
- moveTractor(dt);moveAnimals(dt);who=null;moveFarmer(dt);moveCust();moveKids(dt);moveVis(dt);moveWish(dt);moveSea(dt);moveHungry();moveSky(dt);drawItems();if((bornT+=dt)>9){bornT=0;born();for(const h of herd)if(kid(h.a))grow1(h,.02*S.speed);if(sel&&tool==='hand')hint()};doGhost();
+ const k=D*.6*dt,h=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),v=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);if((h||v)&&$('ov').hidden&&!F.mount&&T.on!=='drive'&&!sailing){tx+=(h-v)*k*.7;tz+=(-h-v)*k*.7;setCam()}
+ moveTractor(dt);moveAnimals(dt);who=null;moveCrew(dt);moveCust();moveKids(dt);moveVis(dt);moveWish(dt);moveSea(dt);moveHungry();moveSky(dt);drawItems();if((bornT+=dt)>9){bornT=0;born();for(const h of herd)if(kid(h.a))grow1(h,.02*S.speed);if(sel&&tool==='hand')hint()};doGhost();
  for(let i=0;i<PN;i++){const p=ps[i];if(p.l>0){p.l-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;P.position.set(p.x,Math.max(.03,p.y),p.z);P.scale.setScalar(p.l>0?p.s*(p.g<0?1.6-p.l/p.L:Math.min(1,p.l/p.L*2)):0)}else P.scale.setScalar(0);P.updateMatrix();pm.setMatrixAt(i,P.matrix)}pm.instanceMatrix.needsUpdate=true;
  for(const b of flies){const q=now*.35+b.k;b.g.position.set(tx+Math.sin(q*1.3)*6+Math.sin(q*3)*.8,1+Math.sin(q*5)*.35,tz+Math.cos(q)*6);b.g.rotation.y=q*2;b.a.rotation.z=Math.sin(now*16+b.k)*.9;b.b.rotation.z=-b.a.rotation.z}
  
@@ -1687,6 +1815,6 @@ S=local(IDX.cur)||fresh();lastBoot=S.savedAt;undos.push(...(S.un||[]).filter(u=>
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.savedAt)save();push();ac?.suspend()}else ac?.resume()});
 document.fonts?.load('700 58px Fredoka').then(doLand).catch(()=>{});
 $('load').remove();requestAnimationFrame(frame);setInterval(push,3000);setInterval(music,150);if(window.claude?.use)connect();else msg('כאן הכול שמור רק בדפדפן הזה. כדאי להוריד מדי פעם קובץ גיבוי.');
-window.farm={R,T,get FS(){return FS},startFish,pull,FISH,fishAlbum,caught,wishDlg,giftDlg,present1,design,shotMe,makeMe,moveWish,get wiK(){return wiK},vis:()=>vis,people,visDlg,walks,undo,snap,olds,oldDlg,toStand,frontOf,wipe,remove,kids:()=>kids,startDrive,leaveTractor,goHome,home,myHerd,br,moveKids,hint,index,get where(){return where},tractor:()=>tractor.position,draw(){drawItems();moveSky(.02)},adopt,F2:()=>F,born,grow1,rideOn,rideOff,rideTo,collect,season,kid,setSel(h){sel=h;hint()},sky(){for(let i=0;i<200;i++)moveSky(.05)},skyDlg,market,give,have,worth,deliver,mathPlay,wordPlay,stickers,quest,tally,orders,GOALS,get tool(){return tool},F,joins,placeFarmer,INFO,learn,farmerCard,get job(){return job},free,dims,undos,get IDX(){return IDX},get moving(){return moving},clean,sim(n){for(let i=0;i<n;i++){now+=.05;moveTractor(.05);moveAnimals(.05);who=null;moveFarmer(.05);moveKids(.05);moveVis(.05);moveWish(.05);moveSea(.05)}},at,jobs,busy:()=>!!job||jobs.length,herd:()=>herd,pass,lead,flock,look(x,z,d){tx=x;tz=z;D=d;setCam()},AN,get S(){return S},scr,drive,get D(){return D}};
+window.farm={R,T,SP,crew:()=>crew,crewDlg,syncCrew,zone,stampPen,sail,ashore,sailTo,boatFish,toShore,get FS(){return FS},startFish,pull,FISH,fishAlbum,caught,wishDlg,giftDlg,present1,design,shotMe,makeMe,moveWish,get wiK(){return wiK},vis:()=>vis,people,visDlg,walks,undo,snap,olds,oldDlg,toStand,frontOf,wipe,remove,kids:()=>kids,startDrive,leaveTractor,goHome,home,myHerd,br,moveKids,hint,index,get where(){return where},tractor:()=>tractor.position,draw(){drawItems();moveSky(.02)},adopt,F2:()=>F,born,grow1,rideOn,rideOff,rideTo,collect,season,kid,setSel(h){sel=h;hint()},sky(){for(let i=0;i<200;i++)moveSky(.05)},skyDlg,market,give,have,worth,deliver,mathPlay,wordPlay,stickers,quest,tally,orders,GOALS,get tool(){return tool},F,joins,placeFarmer,INFO,learn,farmerCard,get job(){return job},free,dims,undos,get IDX(){return IDX},get moving(){return moving},clean,sim(n){for(let i=0;i<n;i++){now+=.05;moveTractor(.05);moveAnimals(.05);who=null;moveCrew(.05);moveKids(.05);moveVis(.05);moveWish(.05);moveSea(.05)}},at,jobs,busy:()=>!!job||jobs.length,herd:()=>herd,pass,lead,flock,look(x,z,d){tx=x;tz=z;D=d;setCam()},AN,get S(){return S},scr,drive,get D(){return D}};
 }
 </script></body></html>
